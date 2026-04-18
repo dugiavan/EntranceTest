@@ -1,0 +1,2726 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiếng Anh– Thầy Du Gia Văn</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+    :root {
+      --c-bg-from: #eef2ff;
+      --c-bg-mid: #f5f0ff;
+      --c-bg-to: #fdf2f8;
+      --c-glass: rgba(255, 255, 255, 0.58);
+      --c-glass-border: rgba(255, 255, 255, 0.78);
+      --c-shadow: rgba(99, 82, 180, 0.10);
+      --c-accent: #6352b4;
+      --c-accent2: #e07b5a;
+      --c-success: #16a34a;
+      --c-danger: #dc2626;
+      --c-warning: #d97706;
+      --c-text: #1e1640;
+      --c-muted: #7a6fa8;
+      --c-card-hover: rgba(255, 255, 255, 0.82);
+      --radius: 20px;
+      --radius-sm: 13px;
+      --blur: 20px;
+      --transition: 0.32s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--c-text);
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--c-bg-from) 0%, var(--c-bg-mid) 50%, var(--c-bg-to) 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::before {
+      width: 560px;
+      height: 560px;
+      background: radial-gradient(circle, rgba(140, 110, 255, 0.20) 0%, transparent 70%);
+      top: -140px;
+      right: -100px;
+    }
+
+    body::after {
+      width: 480px;
+      height: 480px;
+      background: radial-gradient(circle, rgba(255, 150, 100, 0.15) 0%, transparent 70%);
+      bottom: -120px;
+      left: -80px;
+    }
+
+    .glass {
+      background: var(--c-glass);
+      backdrop-filter: blur(var(--blur));
+      -webkit-backdrop-filter: blur(var(--blur));
+      border: 1px solid var(--c-glass-border);
+      box-shadow: 0 8px 36px var(--c-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    /* ── Page system: use position:fixed so pages stack, not scroll ── */
+    .page {
+      /* Quan trọng: Sử dụng fixed nhưng phải ẩn hoàn toàn khi không active */
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      display: none;
+      /* Mặc định ẩn */
+      opacity: 0;
+      /* Mặc định trong suốt để bổ trợ cho animation */
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: var(--c-bg, #fff);
+      /* Thêm nền để che các lớp phía sau */
+    }
+
+    .page.active {
+      display: block;
+      z-index: 10;
+      /* Đưa trang đang xem lên lớp trên cùng */
+      animation: fadeIn .42s ease forwards;
+    }
+
+    /* Giữ nguyên các keyframes của thầy */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ── Credit bar ── */
+    .credit-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .35rem;
+      padding: .4rem 1rem;
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(255, 255, 255, 0.88);
+      font-size: .7rem;
+      color: var(--c-muted);
+      font-weight: 500;
+      letter-spacing: .02em;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .credit-bar .credit-name {
+      font-weight: 700;
+      background: linear-gradient(90deg, #6352b4, #e07b5a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ══ LANDING ══ */
+    #page-landing {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 2rem 3.8rem;
+      min-height: 100vh;
+    }
+
+    .landing-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, rgba(99, 82, 180, .13), rgba(224, 123, 90, .12));
+      border: 1px solid rgba(99, 82, 180, .24);
+      color: var(--c-accent);
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .35rem 1.1rem;
+      border-radius: 50px;
+      margin-bottom: 1.6rem;
+      animation: slideUp .5s ease .1s both;
+    }
+
+    .landing-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 7vw, 4.8rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -.02em;
+      background: linear-gradient(135deg, #2a1a7a 0%, #6352b4 45%, #e07b5a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: slideUp .5s ease .2s both;
+    }
+
+    .landing-subtitle {
+      margin-top: 1.1rem;
+      font-size: clamp(.92rem, 2.5vw, 1.1rem);
+      color: var(--c-muted);
+      font-weight: 400;
+      max-width: 440px;
+      line-height: 1.65;
+      animation: slideUp .5s ease .3s both;
+    }
+
+    .landing-features {
+      display: flex;
+      gap: .55rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 1.8rem;
+      animation: slideUp .5s ease .4s both;
+    }
+
+    .feature-chip {
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      padding: .3rem .95rem;
+      border-radius: 50px;
+      font-size: .8rem;
+      font-weight: 500;
+      color: var(--c-muted);
+    }
+
+    .btn-start {
+      margin-top: 2.4rem;
+      padding: 1rem 3rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #6352b4 0%, #4a2fa3 100%);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 28px rgba(99, 82, 180, .38), 0 2px 0 rgba(255, 255, 255, .15) inset;
+      transition: var(--transition);
+      animation: slideUp .5s ease .5s both;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-start::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, .18), transparent);
+      border-radius: inherit;
+    }
+
+    .btn-start:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(99, 82, 180, .45), 0 2px 0 rgba(255, 255, 255, .15) inset;
+    }
+
+    .btn-start:active {
+      transform: translateY(0);
+    }
+
+    /* ══ INNER PAGES ══ */
+    .inner-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.2rem 1.4rem 4.5rem;
+    }
+
+    .inner-wrap.narrow {
+      max-width: 580px;
+    }
+
+    .page-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.8rem;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--c-muted);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .85rem;
+      font-weight: 500;
+      padding: .4rem .2rem;
+      transition: var(--transition);
+    }
+
+    .btn-back:hover {
+      color: var(--c-accent);
+    }
+
+    .btn-back svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.55rem, 4vw, 2.1rem);
+      font-weight: 700;
+      color: var(--c-text);
+      margin-bottom: .4rem;
+    }
+
+    .section-title span {
+      color: var(--c-accent);
+    }
+
+    .section-sub {
+      font-size: .88rem;
+      color: var(--c-muted);
+      margin-bottom: 1.8rem;
+    }
+
+    /* ── Topic grid ── */
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 1rem;
+    }
+
+    .topic-card {
+      border-radius: var(--radius-sm);
+      padding: 1.4rem 1.2rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .topic-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(99, 82, 180, .08), rgba(224, 123, 90, .05));
+      border-radius: inherit;
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .topic-card:hover {
+      background: var(--c-card-hover);
+      transform: translateY(-4px);
+      box-shadow: 0 14px 36px var(--c-shadow);
+    }
+
+    .topic-card:hover::before {
+      opacity: 1;
+    }
+
+    .tc-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      background: linear-gradient(135deg, rgba(99, 82, 180, .14), rgba(224, 123, 90, .10));
+      flex-shrink: 0;
+    }
+
+    .tc-name {
+      font-weight: 600;
+      font-size: .92rem;
+      color: var(--c-text);
+      line-height: 1.3;
+    }
+
+    .tc-count {
+      font-size: .73rem;
+      color: var(--c-muted);
+    }
+
+    .tc-arrow {
+      position: absolute;
+      right: 1rem;
+      bottom: 1rem;
+      opacity: 0;
+      color: var(--c-accent);
+      font-size: .85rem;
+      transition: var(--transition);
+      transform: translateX(-4px);
+    }
+
+    .topic-card:hover .tc-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ── Detail card ── */
+    .detail-card {
+      border-radius: var(--radius);
+      padding: 2.2rem;
+      animation: scaleIn .35s ease;
+    }
+
+    .detail-icon-wrap {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(99, 82, 180, .15), rgba(224, 123, 90, .12));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .dtitle {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--c-text);
+      margin-bottom: 1rem;
+    }
+
+    .theory-label {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--c-accent);
+      margin-bottom: .55rem;
+    }
+
+    .theory-box {
+      border-radius: var(--radius-sm);
+      padding: 1.1rem 1.3rem;
+      background: linear-gradient(135deg, rgba(99, 82, 180, .09), rgba(99, 82, 180, .04));
+      border: 1px solid rgba(99, 82, 180, .18);
+      font-size: .88rem;
+      line-height: 1.75;
+      color: var(--c-text);
+      margin-bottom: 1.6rem;
+    }
+
+    .theory-box strong {
+      color: var(--c-accent);
+    }
+
+    .action-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .85rem;
+    }
+
+    .btn-action {
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      border: none;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: .9rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .35rem;
+      transition: var(--transition);
+    }
+
+    .btn-action .ai {
+      font-size: 1.6rem;
+    }
+
+    .btn-action-out {
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--c-accent);
+      border: 1.5px solid rgba(99, 82, 180, .28);
+    }
+
+    .btn-action-out:hover {
+      background: rgba(99, 82, 180, .08);
+      border-color: var(--c-accent);
+      transform: translateY(-2px);
+    }
+
+    .btn-action-pri {
+      background: linear-gradient(135deg, #6352b4, #4a2fa3);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(99, 82, 180, .32);
+    }
+
+    .btn-action-pri:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(99, 82, 180, .40);
+    }
+
+    /* ── Setup ── */
+    .setup-label {
+      font-weight: 700;
+      font-size: .82rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--c-muted);
+      margin-bottom: .8rem;
+    }
+
+    .choice-row {
+      display: flex;
+      gap: .6rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.6rem;
+    }
+
+    .choice-btn {
+      flex: 1;
+      min-width: 70px;
+      padding: .7rem .5rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid rgba(99, 82, 180, .22);
+      background: rgba(255, 255, 255, 0.6);
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .86rem;
+      font-weight: 600;
+      color: var(--c-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .2rem;
+      transition: var(--transition);
+    }
+
+    .choice-btn:hover {
+      background: rgba(99, 82, 180, .07);
+      color: var(--c-accent);
+      border-color: rgba(99, 82, 180, .4);
+    }
+
+    .choice-btn.sel {
+      background: linear-gradient(135deg, #6352b4, #4a2fa3);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(99, 82, 180, .30);
+    }
+
+    .btn-go {
+      width: 100%;
+      padding: 1rem;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #6352b4, #4a2fa3);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 22px rgba(99, 82, 180, .34);
+      transition: var(--transition);
+    }
+
+    .btn-go:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(99, 82, 180, .42);
+    }
+
+    /* ── Exercise ── */
+    .ex-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: var(--radius-sm);
+      padding: .7rem 1.1rem;
+      margin-bottom: 1rem;
+      font-size: .83rem;
+      font-weight: 600;
+    }
+
+    .ex-topic-lbl {
+      color: var(--c-accent);
+    }
+
+    .ex-prog-lbl {
+      color: var(--c-muted);
+    }
+
+    .prog-track {
+      height: 6px;
+      border-radius: 50px;
+      background: rgba(99, 82, 180, .12);
+      overflow: hidden;
+      margin-bottom: 1.4rem;
+    }
+
+    .prog-fill {
+      height: 100%;
+      border-radius: 50px;
+      background: linear-gradient(90deg, #6352b4, #e07b5a);
+      transition: width .5s ease;
+    }
+
+    .q-card {
+      border-radius: var(--radius);
+      padding: 1.8rem 2rem;
+      animation: scaleIn .3s ease;
+    }
+
+    .q-type-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--c-accent);
+      background: rgba(99, 82, 180, .10);
+      padding: .28rem .75rem;
+      border-radius: 50px;
+      margin-bottom: 1.1rem;
+    }
+
+    .diff-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .25rem;
+      font-size: .68rem;
+      font-weight: 600;
+      color: var(--c-muted);
+      background: rgba(0, 0, 0, .05);
+      padding: .28rem .65rem;
+      border-radius: 50px;
+      margin-bottom: 1.1rem;
+      margin-left: .4rem;
+    }
+
+    .q-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--c-text);
+      line-height: 1.6;
+      margin-bottom: 1.4rem;
+    }
+
+    .mc-options {
+      display: flex;
+      flex-direction: column;
+      gap: .65rem;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.68);
+      border: 1.5px solid rgba(99, 82, 180, .18);
+      border-radius: var(--radius-sm);
+      padding: .85rem 1.1rem;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: .93rem;
+      color: var(--c-text);
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      background: rgba(99, 82, 180, .09);
+      border-color: rgba(99, 82, 180, .38);
+    }
+
+    .opt-btn.sel {
+      background: rgba(99, 82, 180, .13);
+      border-color: var(--c-accent);
+      color: var(--c-accent);
+      font-weight: 600;
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(99, 82, 180, .10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--c-accent);
+      flex-shrink: 0;
+    }
+
+    .opt-btn.sel .opt-letter {
+      background: var(--c-accent);
+      color: #fff;
+    }
+
+    .fill-input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1.5px solid rgba(99, 82, 180, .22);
+      border-radius: var(--radius-sm);
+      padding: .85rem 1.1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .97rem;
+      font-weight: 500;
+      color: var(--c-text);
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .fill-input:focus {
+      border-color: var(--c-accent);
+      box-shadow: 0 0 0 3px rgba(99, 82, 180, .12);
+    }
+
+    .fill-input:disabled {
+      opacity: .65;
+    }
+
+    .ec-sentence {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--c-text);
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(99, 82, 180, .15);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .err-word {
+      background: rgba(220, 38, 38, .10);
+      color: #dc2626;
+      border-radius: 5px;
+      padding: 1px 5px;
+      text-decoration: underline;
+      text-decoration-color: rgba(220, 38, 38, .5);
+      font-style: italic;
+    }
+
+    .reorder-hint {
+      font-size: .8rem;
+      color: var(--c-muted);
+      margin-bottom: .75rem;
+    }
+
+    .drop-zone {
+      min-height: 54px;
+      border: 1.5px dashed rgba(99, 82, 180, .30);
+      border-radius: var(--radius-sm);
+      background: rgba(99, 82, 180, .04);
+      padding: .75rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem;
+      align-items: center;
+      margin-bottom: 1rem;
+      transition: var(--transition);
+    }
+
+    .drop-zone:hover {
+      border-color: rgba(99, 82, 180, .5);
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem;
+    }
+
+    .word-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: .38rem .85rem;
+      border-radius: 50px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px solid rgba(99, 82, 180, .22);
+      color: var(--c-accent);
+      font-weight: 600;
+      font-size: .85rem;
+      cursor: pointer;
+      user-select: none;
+      transition: var(--transition);
+    }
+
+    .word-chip:hover {
+      background: rgba(99, 82, 180, .10);
+      border-color: var(--c-accent);
+    }
+
+    .word-chip.used {
+      opacity: .28;
+      cursor: not-allowed;
+    }
+
+    .placed-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      padding: .35rem .82rem;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #6352b4, #4a2fa3);
+      color: #fff;
+      font-weight: 600;
+      font-size: .82rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .placed-chip:hover {
+      opacity: .8;
+    }
+
+    .placed-chip .rem {
+      font-size: .7rem;
+      opacity: .7;
+    }
+
+    .ex-btns {
+      display: flex;
+      justify-content: flex-end;
+      gap: .65rem;
+      margin-top: 1.2rem;
+    }
+
+    .btn-check {
+      padding: .7rem 1.8rem;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #6352b4, #4a2fa3);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: .9rem;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(99, 82, 180, .30);
+      transition: var(--transition);
+    }
+
+    .btn-check:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(99, 82, 180, .38);
+    }
+
+    .btn-nxt {
+      padding: .7rem 1.8rem;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: .9rem;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(22, 163, 74, .28);
+      transition: var(--transition);
+      display: none;
+    }
+
+    .btn-nxt:hover {
+      transform: translateY(-1px);
+    }
+
+    .feedback-wrap {
+      margin-top: 1rem;
+      animation: slideUp .3s ease;
+    }
+
+    .fb-correct {
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.2rem;
+      background: linear-gradient(135deg, rgba(22, 163, 74, .10), rgba(22, 163, 74, .05));
+      border: 1.5px solid rgba(22, 163, 74, .28);
+      display: flex;
+      gap: .75rem;
+      align-items: flex-start;
+    }
+
+    .fb-wrong {
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.2rem;
+      background: linear-gradient(135deg, rgba(220, 38, 38, .09), rgba(220, 38, 38, .04));
+      border: 1.5px solid rgba(220, 38, 38, .22);
+    }
+
+    .fb-title {
+      font-weight: 700;
+      font-size: .9rem;
+    }
+
+    .fb-ans {
+      font-size: .83rem;
+      color: var(--c-muted);
+      margin-top: .25rem;
+    }
+
+    .fb-ans strong {
+      color: var(--c-text);
+    }
+
+    .lesson-box {
+      border-radius: var(--radius-sm);
+      padding: .9rem 1.1rem;
+      background: linear-gradient(135deg, rgba(217, 119, 6, .10), rgba(245, 158, 11, .06));
+      border: 1px solid rgba(217, 119, 6, .25);
+      margin-top: .8rem;
+      display: flex;
+      gap: .6rem;
+      align-items: flex-start;
+    }
+
+    .li {
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      margin-top: .05rem;
+    }
+
+    .lb {
+      font-size: .83rem;
+      color: var(--c-text);
+      line-height: 1.6;
+    }
+
+    .ll {
+      font-weight: 700;
+      color: #b45309;
+    }
+
+    /* ── Result ── */
+    .result-hero {
+      border-radius: var(--radius);
+      padding: 2.2rem;
+      text-align: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .score-ring {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 1.2rem;
+    }
+
+    .score-ring svg {
+      transform: rotate(-90deg);
+    }
+
+    .score-ring-inner {
+      position: absolute;
+      inset: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, .06);
+    }
+
+    .score-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .score-pct {
+      font-size: .72rem;
+      color: var(--c-muted);
+      font-weight: 500;
+      margin-top: .15rem;
+    }
+
+    .result-msg {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: .4rem;
+    }
+
+    .result-sub {
+      font-size: .86rem;
+      color: var(--c-muted);
+      margin-bottom: 1.4rem;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .7rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .stat-box {
+      border-radius: var(--radius-sm);
+      padding: .85rem .6rem;
+      background: rgba(255, 255, 255, 0.55);
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .stat-lbl {
+      font-size: .7rem;
+      color: var(--c-muted);
+      font-weight: 500;
+      margin-top: .15rem;
+    }
+
+    .result-btns {
+      display: flex;
+      gap: .75rem;
+    }
+
+    .result-btns>* {
+      flex: 1;
+    }
+
+    .btn-again {
+      padding: .8rem;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #6352b4, #4a2fa3);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: .9rem;
+      cursor: pointer;
+      box-shadow: 0 5px 18px rgba(99, 82, 180, .30);
+      transition: var(--transition);
+    }
+
+    .btn-again:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-other {
+      padding: .8rem;
+      border: 1.5px solid rgba(99, 82, 180, .28);
+      border-radius: 50px;
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--c-accent);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: .9rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-other:hover {
+      background: rgba(99, 82, 180, .08);
+    }
+
+    .detail-section {
+      border-radius: var(--radius);
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .det-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1.1rem;
+    }
+
+    .detail-item {
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.1rem;
+      margin-bottom: .7rem;
+      border: 1.5px solid transparent;
+    }
+
+    .detail-item.ci {
+      background: rgba(22, 163, 74, .07);
+      border-color: rgba(22, 163, 74, .22);
+    }
+
+    .detail-item.wi {
+      background: rgba(220, 38, 38, .06);
+      border-color: rgba(220, 38, 38, .18);
+    }
+
+    .di-head {
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+      margin-bottom: .5rem;
+    }
+
+    .di-badge {
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: .2rem .6rem;
+      border-radius: 50px;
+    }
+
+    .di-badge.c {
+      background: rgba(22, 163, 74, .14);
+      color: var(--c-success);
+    }
+
+    .di-badge.w {
+      background: rgba(220, 38, 38, .12);
+      color: var(--c-danger);
+    }
+
+    .di-type {
+      font-size: .65rem;
+      color: var(--c-muted);
+      font-weight: 600;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    .di-num {
+      font-size: .72rem;
+      color: var(--c-muted);
+      font-weight: 700;
+      margin-left: auto;
+    }
+
+    .di-q {
+      font-size: .9rem;
+      color: var(--c-text);
+      font-weight: 500;
+      margin-bottom: .4rem;
+    }
+
+    .di-ans {
+      font-size: .82rem;
+      color: var(--c-muted);
+    }
+
+    .di-ans strong {
+      color: var(--c-text);
+    }
+
+    /* ── Learn page ── */
+    .learn-card {
+      border-radius: var(--radius);
+      padding: 1.8rem 2rem;
+      animation: scaleIn .3s ease;
+    }
+
+    .level-heading {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--c-muted);
+      border-bottom: 1px solid rgba(99, 82, 180, .12);
+      padding-bottom: .55rem;
+      margin: 1.4rem 0 .9rem;
+    }
+
+    .learn-eg {
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.1rem;
+      margin-bottom: .65rem;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(99, 82, 180, .12);
+    }
+
+    .learn-eg-type {
+      font-size: .64rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--c-accent);
+      margin-bottom: .3rem;
+    }
+
+    .learn-eg-q {
+      font-size: .9rem;
+      color: var(--c-text);
+      font-weight: 500;
+      margin-bottom: .3rem;
+    }
+
+    .learn-eg-a {
+      font-size: .82rem;
+      color: #16a34a;
+      font-weight: 600;
+    }
+
+    /* Responsive */
+    @media (max-width: 580px) {
+      .inner-wrap {
+        padding: 1.5rem .9rem 4.5rem;
+      }
+
+      .topic-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .q-card {
+        padding: 1.3rem 1.1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── CREDIT BAR ── -->
+  <div class="credit-bar">
+    <span>✦ Coded &amp; Designed by</span>
+    <span class="credit-name">DuGiaVăn</span>
+    <span>✦</span>
+  </div>
+
+  <!-- ══════════ LANDING ══════════ -->
+  <div id="page-landing" class="page active">
+    <div class="landing-badge">Tiếng Anh· Thầy Du Gia Văn</div>
+    <h1 class="landing-title">Kiểm Tra Đầu Vào<br />Các Dạng Đề Phong Phú<br />Ngữ Pháp Đa Dạng</h1>
+    <p class="landing-subtitle">Vừa làm bài, Vừa ôn tập kiến thức</p>
+    <div class="landing-features">
+      <span class="feature-chip">✅ 12 Chủ đề</span>
+      <span class="feature-chip">🎯 4 Dạng bài</span>
+      <span class="feature-chip">⭐ 3 Cấp độ</span>
+      <span class="feature-chip">📘 Giải thích chi tiết</span>
+    </div>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation: slideUp .5s ease .6s both;">
+      <button class="btn-start" onclick="showPage('topics')">Khám Phá →</button>
+      <button class="btn-start"
+        style="background:linear-gradient(135deg,#e07b5a 0%,#c05a3a 100%);box-shadow:0 8px 28px rgba(224,123,90,.38);"
+        onclick="showExamSelect()">🎓 Thi →</button>
+    </div>
+  </div>
+
+  <!-- ══════════ TOPICS ══════════ -->
+  <div id="page-topics" class="page">
+    <div class="inner-wrap">
+      <div class="page-nav">
+        <button class="btn-back" onclick="showPage('landing')">
+          <svg viewBox="0 0 24 24">
+            <polyline points="15 18 9 12 15 6" />
+          </svg> Trang chủ
+        </button>
+      </div>
+      <div class="section-title">Chọn <span>Chủ Đề</span></div>
+      <div class="section-sub">12 chủ đề ngữ pháp &amp; kỹ năng theo chương trình Global Success HK2</div>
+      <div class="topic-grid" id="topic-grid"></div>
+    </div>
+  </div>
+
+  <!-- ══════════ TOPIC DETAIL ══════════ -->
+  <div id="page-topic-detail" class="page">
+    <div class="inner-wrap narrow">
+      <div class="page-nav">
+        <button class="btn-back" onclick="showPage('topics')">
+          <svg viewBox="0 0 24 24">
+            <polyline points="15 18 9 12 15 6" />
+          </svg> Danh sách chủ đề
+        </button>
+      </div>
+      <div class="detail-card glass" id="detail-card"></div>
+    </div>
+  </div>
+
+  <!-- ══════════ LEARN ══════════ -->
+  <div id="page-learn" class="page">
+    <div class="inner-wrap narrow">
+      <div class="page-nav">
+        <button class="btn-back" onclick="showPage('topic-detail')">
+          <svg viewBox="0 0 24 24">
+            <polyline points="15 18 9 12 15 6" />
+          </svg> Quay lại
+        </button>
+      </div>
+      <div id="learn-content"></div>
+    </div>
+  </div>
+
+  <!-- ══════════ SETUP ══════════ -->
+  <div id="page-setup" class="page">
+    <div class="inner-wrap narrow">
+      <div class="page-nav">
+        <button class="btn-back" onclick="showPage('topic-detail')">
+          <svg viewBox="0 0 24 24">
+            <polyline points="15 18 9 12 15 6" />
+          </svg> Quay lại
+        </button>
+      </div>
+      <div class="glass" style="border-radius:var(--radius);padding:2rem 2rem 2.2rem;">
+        <div class="section-title" style="font-size:1.5rem;margin-bottom:.25rem;">Thiết lập <span>bài thi</span></div>
+        <div class="section-sub" style="margin-bottom:1.6rem;">Chọn độ khó và số câu hỏi</div>
+        <div class="setup-label">Độ khó</div>
+        <div class="choice-row">
+          <button class="choice-btn" id="btn-easy" onclick="selectDiff('easy')"><span>🟢</span>Dễ</button>
+          <button class="choice-btn" id="btn-medium" onclick="selectDiff('medium')"><span>🟡</span>Trung bình</button>
+          <button class="choice-btn" id="btn-hard" onclick="selectDiff('hard')"><span>🔴</span>Khó</button>
+        </div>
+        <div class="setup-label">Số câu hỏi</div>
+        <div class="choice-row">
+          <button class="choice-btn" id="btn-5" onclick="selectCount(5)">5</button>
+          <button class="choice-btn" id="btn-10" onclick="selectCount(10)">10</button>
+          <button class="choice-btn" id="btn-15" onclick="selectCount(15)">15</button>
+          <button class="choice-btn" id="btn-20" onclick="selectCount(20)">20</button>
+        </div>
+        <button class="btn-go" onclick="startExercise()">Bắt đầu! 🎯</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ EXERCISE ══════════ -->
+  <div id="page-exercise" class="page">
+    <div class="inner-wrap narrow">
+      <div class="ex-topbar glass">
+        <span class="ex-topic-lbl" id="ex-topic-lbl"></span>
+        <span class="ex-prog-lbl" id="ex-prog-lbl"></span>
+      </div>
+      <div class="prog-track">
+        <div class="prog-fill" id="prog-fill" style="width:0%"></div>
+      </div>
+      <div class="q-card glass" id="q-container"></div>
+      <div class="ex-btns">
+        <button class="btn-check" id="btn-submit" onclick="submitAnswer()">Kiểm tra ✅</button>
+        <button class="btn-nxt" id="btn-next" onclick="nextQuestion()">Tiếp theo →</button>
+      </div>
+      <div id="feedback-box"></div>
+    </div>
+  </div>
+
+  <!-- ══════════ EXAM SELECT ══════════ -->
+  <div id="page-exam-select" class="page">
+    <div class="inner-wrap" style="max-width:680px;">
+      <div class="page-nav">
+        <button class="btn-back" onclick="showPage('landing')">
+          <svg viewBox="0 0 24 24">
+            <polyline points="15 18 9 12 15 6" />
+          </svg> Trang chủ
+        </button>
+      </div>
+      <div class="glass" style="border-radius:var(--radius);padding:2rem 2rem 2.2rem;">
+        <div style="font-size:2rem;margin-bottom:.3rem;">🎓</div>
+        <div class="section-title" style="font-size:1.5rem;margin-bottom:.25rem;">Bài <span>Kiểm Tra</span> Tổng Hợp
+        </div>
+        <div class="section-sub" style="margin-bottom:1.6rem;">Chọn điểm ngữ pháp muốn thi, độ khó và số câu</div>
+
+        <div class="setup-label">Chọn điểm ngữ pháp <span
+            style="font-weight:400;text-transform:none;font-size:.75rem;color:var(--c-accent);">(có thể chọn
+            nhiều)</span></div>
+        <div id="exam-topic-grid"
+          style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.6rem;margin-bottom:1.6rem;">
+        </div>
+
+        <div class="setup-label">Độ khó</div>
+        <div class="choice-row">
+          <button class="choice-btn" id="ebtn-easy" onclick="examSelectDiff('easy')"><span>🟢</span>Dễ</button>
+          <button class="choice-btn" id="ebtn-medium" onclick="examSelectDiff('medium')"><span>🟡</span>Trung
+            bình</button>
+          <button class="choice-btn" id="ebtn-hard" onclick="examSelectDiff('hard')"><span>🔴</span>Khó</button>
+          <button class="choice-btn" id="ebtn-all" onclick="examSelectDiff('all')"><span>🌈</span>Tất cả</button>
+        </div>
+
+        <div class="setup-label">Số câu hỏi</div>
+        <div class="choice-row">
+          <button class="choice-btn" id="ebtn-5" onclick="examSelectCount(5)">5</button>
+          <button class="choice-btn" id="ebtn-10" onclick="examSelectCount(10)">10</button>
+          <button class="choice-btn" id="ebtn-15" onclick="examSelectCount(15)">15</button>
+          <button class="choice-btn" id="ebtn-20" onclick="examSelectCount(20)">20</button>
+          <button class="choice-btn" id="ebtn-30" onclick="examSelectCount(30)">30</button>
+        </div>
+
+        <button class="btn-go" onclick="startExam()"
+          style="background:linear-gradient(135deg,#e07b5a,#c05a3a);box-shadow:0 6px 22px rgba(224,123,90,.34);">Bắt đầu
+          thi! 🎓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ RESULT ══════════ -->
+  <div id="page-result" class="page">
+    <div class="inner-wrap narrow">
+      <div id="result-content"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ═══════════════════════════════════════════════
+       DATABASE
+    ═══════════════════════════════════════════════ */
+    const DATABASE = {
+      tenses: {
+        title: "Các thì của động từ",
+        icon: "⏰",
+        theory: `<strong>1. THÌ QUÁ KHỨ ĐƠN (PAST SIMPLE):</strong><br>
+        Dùng cho hành động đã kết thúc trong quá khứ.<br>
+        • Khẳng định: S + V2/ed. Phủ định: S + didn't + V (nguyên thể).<br>
+        • Dấu hiệu: yesterday, ago, last night, last Sunday, in 1940, in 776 BC.<br>
+        • Ví dụ: Pele was born in 1940. / We visited our grandparents last week. / The first Olympic Games took place in 776 BC.<br><br>
+
+        <strong>2. THÌ TƯƠNG LAI ĐƠN (FUTURE SIMPLE):</strong><br>
+        Dùng để đưa ra dự đoán hoặc hành động sẽ xảy ra trong tương lai.<br>
+        • Khẳng định: S + will + V (nguyên thể). Phủ định: S + won't + V.<br>
+        • Dấu hiệu: tomorrow, next week, in the future.<br>
+        • Ví dụ: Robots will help us do the housework. / We'll live in that cottage next year. / I think I will watch some movies at home.<br><br>
+
+        <strong>3. THÌ HIỆN TẠI ĐƠN (PRESENT SIMPLE):</strong><br>
+        Diễn tả thói quen, sự kiện thường xuyên hoặc sự thật hiển nhiên.<br>
+        • Cấu trúc: S (số nhiều) + V (nguyên mẫu), S (số ít) + V(s/es).<br>
+        • Dấu hiệu: usually, often, every day, at weekends, every Sunday.<br>
+        • Ví dụ: Lan usually plays volleyball every Sunday. / The Sun keeps the Earth warm. / Havana is the capital of Cuba.<br><br>
+
+        <strong>4. THÌ HIỆN TẠI TIẾP DIỄN (PRESENT CONTINUOUS):</strong><br>
+        Diễn tả hành động đang xảy ra ngay tại thời điểm nói.<br>
+        • Cấu trúc: S + am/is/are + V-ing.<br>
+        • Dấu hiệu: now, at the moment, right now, Look!, Listen!<br>
+        • Ví dụ: Nam is reading a book now. / Jack is watching cartoons right now! / Look! Some boys are running around the class.`,
+        levels: {
+          easy: [
+            // --- NHÓM 1: HIỆN TẠI ĐƠN (Present Simple) ---
+            // --- NHÓM 1: HIỆN TẠI ĐƠN (Present Simple) ---
+            { type: "multiple_choice", q: "She ___ to school every day.", options: ["go", "goes", "is going"], a: "goes", lesson: "Bước 1: Thấy 'Every day' (mỗi ngày) nên chia Hiện tại đơn. Bước 2: Chủ ngữ 'She' là số ít nên động từ 'go' phải thêm 'es' thành 'goes'." },
+            { type: "multiple_choice", q: "My mother ___ breakfast at 6:30 every morning.", options: ["cook", "cooks", "is cooking"], a: "cooks", lesson: "Bước 1: 'Every morning' là thói quen nên dùng Hiện tại đơn. Bước 2: 'My mother' (Mẹ tôi) là 1 người (số ít) nên động từ 'cook' phải thêm 's'." },
+            { type: "multiple_choice", q: "The sun ___ in the East.", options: ["rise", "rises", "is rising"], a: "rises", lesson: "Bước 1: Đây là sự thật hiển nhiên (Mặt trời mọc hướng Đông) nên dùng Hiện tại đơn. Bước 2: 'The sun' là số ít nên động từ 'rise' phải thêm 's'." },
+
+            // --- NHÓM 2: HIỆN TẠI TIẾP DIỄN (Present Continuous) ---
+            { type: "fill_blank", q: "Listen! She (sing) ___ in the room.", a: "is singing", lesson: "Bước 1: Dấu hiệu 'Listen!' (Nghe kìa!) cho biết hành động đang diễn ra. Bước 2: Dùng công thức 'am/is/are + V-ing'. 'She' đi với 'is' nên ta có 'is singing'." },
+            { type: "fill_blank", q: "Look! The baby (sleep) ___.", a: "is sleeping", lesson: "Bước 1: 'Look!' (Nhìn kìa!) là lệnh bảo xem việc đang xảy ra. Bước 2: Chia tiếp diễn. 'The baby' (số ít) dùng 'is', động từ thêm 'ing' thành 'is sleeping'." },
+            { type: "fill_blank", q: "Keep silent! The students (do) ___ their exam.", a: "are doing", lesson: "Bước 1: 'Keep silent!' yêu cầu giữ im lặng vì việc đang diễn ra. Bước 2: 'The students' (số nhiều) dùng 'are', động từ thêm 'ing' thành 'are doing'." },
+            { type: "multiple_choice", q: "He ___ his homework at the moment.", options: ["is doing", "does", "did"], a: "is doing", lesson: "Bước 1: 'At the moment' (ngay bây giờ) dùng Hiện tại tiếp diễn. Bước 2: Chủ ngữ 'He' đi với 'is', động từ thêm 'ing' nên chọn 'is doing'." },
+            { type: "multiple_choice", q: "Look! The bus ___.", options: ["come", "comes", "is coming"], a: "is coming", lesson: "Bước 1: 'Look!' báo hiệu việc đang tiến đến. Bước 2: 'The bus' (chiếc xe buýt) là số ít nên chia tiếp diễn là 'is coming' (đang đến)." },
+
+            // --- NHÓM 3: QUÁ KHỨ ĐƠN (Past Simple) ---
+            { type: "multiple_choice", q: "I ___ a movie last night.", options: ["see", "saw", "will see"], a: "saw", lesson: "Bước 1: Thấy 'Last night' (tối qua) là việc đã xong, dùng Quá khứ đơn. Bước 2: Tra bảng động từ bất quy tắc, cột 2 (V2) của 'see' là 'saw'." },
+            { type: "fill_blank", q: "We (visit) ___ Ha Long Bay last summer.", a: "visited", lesson: "Bước 1: 'Last summer' (hè năm ngoái) dùng Quá khứ đơn. Bước 2: 'Visit' là động từ có quy tắc, chỉ cần thêm đuôi '-ed' vào sau thành 'visited'." },
+            { type: "fill_blank", q: "I (buy) ___ a new bike two days ago.", a: "bought", lesson: "Bước 1: 'Two days ago' (2 ngày trước) dùng Quá khứ đơn. Bước 2: Tra bảng động từ bất quy tắc, cột 2 (V2) của 'buy' là 'bought'." },
+            { type: "fill_blank", q: "They (not/go) ___ to the park yesterday.", a: "did not go", lesson: "Bước 1: 'Yesterday' dùng Quá khứ đơn. Bước 2: Câu phủ định (có not), ta phải mượn trợ động từ 'did' + 'not' + động từ nguyên mẫu 'go'." },
+            { type: "fill_blank", q: "What ___ you ___ (do) last weekend?", a: "did - do", lesson: "Câu hỏi quá khứ: Ô trống 1 mượn 'did', ô trống 2 giữ nguyên 'do'. Nhập đáp án dạng: từ1 - từ2" },
+
+            // --- NHÓM 4: TƯƠNG LAI ĐƠN (Future Simple) ---
+            { type: "multiple_choice", q: "They ___ football tomorrow.", options: ["played", "play", "will play"], a: "will play", lesson: "Bước 1: Dấu hiệu 'Tomorrow' (ngày mai) dùng Tương lai đơn. Bước 2: Công thức là 'will + động từ nguyên mẫu'. Ta chọn 'will play'." },
+            { type: "multiple_choice", q: "We ___ to the zoo next Sunday.", options: ["go", "went", "will go"], a: "will go", lesson: "Bước 1: 'Next Sunday' (Chủ Nhật tới) dùng Tương lai đơn. Bước 2: Dùng 'will' cộng với động từ 'go' nguyên mẫu để chỉ việc 'sẽ' làm." },
+            // --- NHÓM XÂY DỰNG CÂU TỰ NHIÊN (MAX 4 WORDS) ---
+            { type: "fill_blank", q: "She / often / go / school. (Viết lại cả câu)", a: "She often goes to school.", lesson: "Thêm 'to' và chia 'goes' cho chủ ngữ She." },
+            { type: "fill_blank", q: "They / play / soccer / now.", a: "They are playing soccer now.", lesson: "Bước 1: 'Now' dùng Hiện tại tiếp diễn. Bước 2: 'They' đi với 'are', động từ thêm 'ing' thành 'playing'." },
+            { type: "fill_blank", q: "I / watch / TV / yesterday.", a: "I watched TV yesterday.", lesson: "Bước 1: 'Yesterday' dùng Quá khứ đơn. Bước 2: 'Watch' là động từ có quy tắc nên thêm đuôi 'ed'." },
+            { type: "fill_blank", q: "We / visit / Hue / tomorrow.", a: "We will visit Hue tomorrow.", lesson: "Bước 1: 'Tomorrow' dùng Tương lai đơn. Bước 2: Dùng cấu trúc 'will + V nguyên mẫu' (will visit)." },
+            { type: "fill_blank", q: "He / can / swim / young.", a: "He could swim when young.", lesson: "Bước 1: Diễn tả khả năng trong quá khứ nên 'can' đổi thành 'could'. Bước 2: Viết lại cả câu." },
+            { type: "fill_blank", q: "You / must / wash / hands.", a: "You must wash your hands.", lesson: "Bước 1: 'Must' dùng cho quy định bắt buộc. Bước 2: Sau 'must' là động từ nguyên mẫu không chia." },
+            { type: "fill_blank", q: "It / be / cold / ago.", a: "It was cold long ago.", lesson: "Bước 1: 'Ago' là quá khứ đơn. Bước 2: To be của 'It' ở quá khứ là 'was'. Bước 3: Hoàn thiện câu." },
+            { type: "fill_blank", q: "You / do / homework / now?", a: "Are you doing homework now?", lesson: "Bước 1: Câu hỏi Hiện tại tiếp diễn (now). Bước 2: Đảo 'Are' lên đầu, thêm 'ing' vào động từ 'do'." },
+            { type: "fill_blank", q: "They / not / like / coffee.", a: "They do not like coffee.", lesson: "Bước 1: Phủ định hiện tại đơn mượn trợ động từ 'do not'. Bước 2: Giữ nguyên động từ 'like'." },
+            { type: "fill_blank", q: "I / will / help / you.", a: "I will help you.", lesson: "Bước 1: Đưa ra lời đề nghị giúp đỡ dùng 'will'. Bước 2: Giữ nguyên 'help' sau 'will' và viết lại câu." },
+            { type: "fill_blank", q: "Father / read / news / morning.", a: "Father reads news every morning.", lesson: "Bước 1: Thói quen mỗi sáng dùng Hiện tại đơn. Bước 2: 'Father' là số ít nên 'read' thêm 's'." },
+            { type: "fill_blank", q: "Look! / Baby / cry / now.", a: "Look! The baby is crying.", lesson: "Bước 1: 'Look!' báo hiệu hành động đang xảy ra. Bước 2: 'Baby' số ít dùng 'is crying'." },
+            { type: "fill_blank", q: "We / move / house / last.", a: "We moved house last year.", lesson: "Bước 1: 'Last' dùng Quá khứ đơn. Bước 2: 'Move' là động từ có quy tắc, thêm 'd' thành 'moved'." },
+            { type: "fill_blank", q: "She / not / come / soon.", a: "She will not come soon.", lesson: "Bước 1: 'Soon' dùng Tương lai đơn. Bước 2: Câu phủ định dùng 'will not' (hoặc won't) + V nguyên mẫu." },
+            { type: "fill_blank", q: "I think it (rain) ___ tonight.", a: "will rain", lesson: "Bước 1: 'I think' là dự đoán, 'tonight' là tối nay. Bước 2: Dùng Tương lai đơn 'will + động từ nguyên mẫu' (will rain) để chỉ sự dự đoán." }
+          ],
+          medium: [
+            // --- NHÓM 1: HIỆN TẠI ĐƠN (Present Simple) ---
+            // --- NHÓM 1: HIỆN TẠI ĐƠN (Present Simple) ---
+            { type: "error_correction", q: "Lan usually play volleyball after school.", a: "plays", lesson: "Lỗi sai: 'play'. Giải thích: 'Usually' là thói quen nên dùng Hiện tại đơn. Chủ ngữ 'Lan' (số ít) thì động từ phải thêm 's' thành 'plays'.", error_word: "play" },
+            { type: "fill_blank", q: "Water (boil) ___ at 100 degrees Celsius.", a: "boils", lesson: "Đây là sự thật hiển nhiên nên dùng Hiện tại đơn. 'Water' (nước) không đếm được nên coi là số ít, ta phải thêm 's' vào động từ thành 'boils'.", error_word: "" },
+            { type: "error_correction", q: "I am usually get up early on Sundays.", a: "get", lesson: "Lỗi sai: 'am'. Giải thích: Trong Hiện tại đơn, khi đã có động từ thường là 'get up' thì KHÔNG dùng 'am/is/are'. Chỉ cần nói: I + usually + get up.", error_word: "am" },
+            { type: "error_correction", q: "My father often drink tea after dinner.", a: "drinks", lesson: "Lỗi sai: 'drink'. Giải thích: 'Often' chỉ thói quen. Chủ ngữ 'My father' (Ba tôi - số ít) nên động từ 'drink' bắt buộc phải thêm 's' thành 'drinks'.", error_word: "drink" },
+
+            // --- NHÓM 2: HIỆN TẠI TIẾP DIỄN (Present Continuous) ---
+            { type: "error_correction", q: "They are play soccer in the yard now.", a: "playing", lesson: "Lỗi sai: 'play'. Giải thích: Có 'now' (bây giờ) phải dùng Hiện tại tiếp diễn. Công thức đúng phải là 'are + V-ing' nên 'play' phải sửa thành 'playing'.", error_word: "play" },
+            { type: "multiple_choice", q: "Listen! Someone ___ at the door.", options: ["knock", "knocks", "is knocking"], a: "is knocking", lesson: "Dấu hiệu 'Listen!' (Nghe kìa!) chỉ hành động đang xảy ra. Công thức: 'am/is/are + V-ing'. 'Someone' tính là số ít nên chọn 'is knocking'.", error_word: "knocks" },
+            { type: "fill_blank", q: "What ___ you (do) ___ now?", a: "are - doing", lesson: "Dấu hiệu 'now' yêu cầu thì Hiện tại tiếp diễn. Đây là câu hỏi, ta phải đảo 'are' lên trước chủ ngữ 'you' và thêm 'ing' vào động từ: 'are you doing?'.", error_word: "" },
+
+            // --- NHÓM 3: QUÁ KHỨ ĐƠN (Past Simple) ---
+            { type: "error_correction", q: "He goed to the market yesterday.", a: "went", lesson: "Lỗi sai: 'goed'. Giải thích: 'Yesterday' (hôm qua) dùng Quá khứ đơn. Động từ 'go' là bất quy tắc, cột 2 là 'went'. Không bao giờ có từ 'goed'.", error_word: "goed" },
+            { type: "multiple_choice", q: "Where ___ you yesterday afternoon?", options: ["are", "were", "will be"], a: "were", lesson: "Dấu hiệu 'Yesterday afternoon' dùng Quá khứ đơn. Với chủ ngữ 'you', động từ To be ở quá khứ phải dùng 'were', không dùng 'are' hay 'was'.", error_word: "are" },
+            { type: "error_correction", q: "Did you saw the teacher this morning?", a: "see", lesson: "Lỗi sai: 'saw'. Giải thích: Trong câu hỏi quá khứ đã có trợ động từ 'Did' đứng đầu, thì động từ chính phải đưa về nguyên mẫu 'see', không được chia V2.", error_word: "saw" },
+            { type: "fill_blank", q: "They (not/have) ___ English class last Monday.", a: "did not have", lesson: "Dấu hiệu 'Last Monday' dùng Quá khứ đơn. Câu phủ định (có not) ta mượn trợ động từ 'did not' (didn't) và giữ nguyên động từ 'have'.", error_word: "" },
+            { type: "multiple_choice", q: "We ___ a great time in Da Lat last summer.", options: ["have", "had", "will have"], a: "had", lesson: "Dấu hiệu 'Last summer' (hè năm ngoái) dùng Quá khứ đơn. Ta phải dùng cột 2 (V2) của động từ 'have' là 'had'.", error_word: "have" },
+
+            // --- NHÓM 4: TƯƠNG LAI ĐƠN (Future Simple) ---
+            { type: "error_correction", q: "She will goes to Ha Noi next month.", a: "go", lesson: "Lỗi sai: 'goes'. Giải thích: 'Next month' dùng Tương lai đơn. Sau 'will' bắt buộc phải là động từ nguyên mẫu, không được thêm 's/es' hay 'ing'.", error_word: "goes" },
+            // --- NHÓM XÂY DỰNG CÂU TỐI GIẢN (MAX 5 WORDS) ---
+            { type: "fill_blank", q: "She / often / go / bus.", a: "She often goes by bus.", lesson: "Bước 1: 'Often' dùng Hiện tại đơn. Bước 2: Chủ ngữ 'She' số ít nên 'go' thêm 'es' thành 'goes'." },
+            { type: "fill_blank", q: "They / play / soccer / now.", a: "They are playing soccer now.", lesson: "Bước 1: 'Now' dùng Hiện tại tiếp diễn. Bước 2: 'They' đi với 'are', động từ thêm 'ing' thành 'playing'." },
+            { type: "fill_blank", q: "I / not / watch / TV.", a: "I did not watch TV.", lesson: "Bước 1: Phủ định quá khứ mượn 'did not'. Bước 2: Viết lại câu với động từ nguyên mẫu 'watch'." },
+            { type: "fill_blank", q: "We / visit / Hue / tomorrow.", a: "We will visit Hue tomorrow.", lesson: "Bước 1: 'Tomorrow' dùng Tương lai đơn. Bước 2: Cấu trúc 'will + V nguyên mẫu'." },
+            { type: "fill_blank", q: "He / could / swim / young.", a: "He could swim when young.", lesson: "Bước 1: 'Could' chỉ khả năng quá khứ. Bước 2: Kết hợp các từ thành câu hoàn chỉnh." },
+            { type: "fill_blank", q: "You / must / wash / hands.", a: "You must wash your hands.", lesson: "Bước 1: 'Must' là bắt buộc. Bước 2: Sau 'must' giữ nguyên động từ 'wash'." },
+            { type: "fill_blank", q: "It / be / cold / yesterday.", a: "It was very cold yesterday.", lesson: "Bước 1: 'Yesterday' dùng Quá khứ đơn. Bước 2: To be của 'It' ở quá khứ là 'was'." },
+            { type: "fill_blank", q: "What / you / do / now?", a: "What are you doing now?", lesson: "Bước 1: Câu hỏi tiếp diễn với 'now'. Bước 2: Đảo 'are' lên trước 'you' và thêm 'ing' vào 'do'." },
+            { type: "fill_blank", q: "They / not / like / coffee.", a: "They do not like coffee.", lesson: "Bước 1: Sở thích dùng Hiện tại đơn. Bước 2: 'They' mượn trợ động từ phủ định 'do not'." },
+            { type: "fill_blank", q: "I / will / help / you.", a: "I will help you now.", lesson: "Bước 1: 'Will' dùng cho lời hứa hoặc đề nghị. Bước 2: Giữ nguyên 'help' sau 'will'." },
+            { type: "fill_blank", q: "Father / read / news / morning.", a: "Father reads news every morning.", lesson: "Bước 1: Thói quen dùng Hiện tại đơn. Bước 2: 'Father' số ít nên 'read' thêm 's'." },
+            { type: "fill_blank", q: "Look! / Baby / cry / now.", a: "Look! The baby is crying.", lesson: "Bước 1: 'Look!' báo hiệu hành động đang diễn ra. Bước 2: Dùng cấu trúc 'is + crying'." },
+            { type: "fill_blank", q: "We / move / house / yesterday.", a: "We moved house yesterday.", lesson: "Bước 1: 'Yesterday' dùng Quá khứ đơn. Bước 2: 'Move' thêm 'd' thành 'moved'." },
+            { type: "fill_blank", q: "You / should / eat / fruit.", a: "You should eat more fruit.", lesson: "Bước 1: 'Should' dùng để khuyên bảo. Bước 2: Sau 'should' là động từ nguyên mẫu." },
+            { type: "fill_blank", q: "She / not / come / tomorrow.", a: "She will not come tomorrow.", lesson: "Bước 1: 'Tomorrow' dùng Tương lai đơn. Bước 2: Phủ định dùng 'will not' + V nguyên mẫu." },
+            { type: "multiple_choice", q: "I think we ___ to the moon in the future.", options: ["go", "went", "will go"], a: "will go", lesson: "Dấu hiệu 'I think' (dự đoán) và 'In the future' (tương lai) yêu cầu thì Tương lai đơn. Ta dùng cấu trúc 'will + V nguyên mẫu' (will go).", error_word: "go" }
+          ],
+          hard: [
+            // 2.1. Reorder
+            // --- NHÓM 2: TỔNG HỢP NÂNG CAO (20 câu) ---
+            { type: "reorder", q: ["is", "He", "always", "losing", "his", "keys", "."], a: "He is always losing his keys.", lesson: "Cấu trúc đặc biệt: 'be + always + V-ing' dùng để phàn nàn về một thói quen xấu gây khó chịu cho người khác." },
+            { type: "reorder", q: ["will", "you", "What", "do", "when", "you", "grow", "up", "?"], a: "What will you do when you grow up?", lesson: "Phối hợp thì: Mệnh đề chứa 'when' dùng Hiện tại đơn (grow) để nói về tương lai, vế chính dùng Tương lai đơn (will do)." },
+            { type: "reorder", q: ["didn't", "She", "use", "to", "like", "carrots", "."], a: "She didn't use to like carrots.", lesson: "Cấu trúc 'used to': Nói về thói quen cũ. Khi có phủ định 'didn't', ta phải bỏ 'd' ở từ 'use' để đưa về nguyên mẫu." },
+            { type: "reorder", q: ["are", "Why", "you", "being", "so", "selfish", "today", "?"], a: "Why are you being so selfish today?", lesson: "Cách dùng nâng cao: 'be + being + Adj' dùng để nói về một hành vi tạm thời, khác hẳn với tính cách bình thường." },
+            { type: "reorder", q: ["think", "I", "he", "is", "a", "good", "student", "."], a: "I think he is a good student.", lesson: "Lưu ý: 'Think' chỉ trạng thái/quan điểm nên dùng Hiện tại đơn, không dùng tiếp diễn." },
+            { type: "fill_blank", q: "Listen! Your mother (call) ___ you downstairs.", a: "is calling", lesson: "Keyword 'Listen!' (Nghe kìa!) báo hiệu hành động đang xảy ra. Công thức: 'be + V-ing'. 'Mother' số ít nên dùng 'is calling'." },
+            { type: "fill_blank", q: "Last week, I (not/go) ___ to the cinema with them.", a: "did not go", lesson: "Keyword 'Last week' dùng Quá khứ đơn. Câu phủ định ta mượn trợ động từ 'did' + 'not' + động từ nguyên mẫu 'go'." },
+            { type: "fill_blank", q: "I promise I (help) ___ you with your project tonight.", a: "will help", lesson: "Keyword 'I promise' (Tôi hứa) là dấu hiệu của thì Tương lai đơn. Ta dùng cấu trúc 'will + V nguyên mẫu'." },
+            { type: "fill_blank", q: "Every day she (walk), but today she (cycle) ___.", a: "walks - is cycling", lesson: "Sự đối lập: 'Every day' chia Hiện tại đơn (walks), 'today' chia hành động tạm thời bằng Hiện tại tiếp diễn (is cycling)." },
+            { type: "fill_blank", q: "Did you (see) ___ the rainbow yesterday?", a: "see", lesson: "Câu hỏi Quá khứ đơn (yesterday). Khi đã mượn trợ động từ 'Did' ở đầu câu, động từ chính 'see' phải giữ nguyên mẫu." },
+            { type: "multiple_choice", q: "I ___ a very interesting book at the moment.", options: ["read", "am reading", "will read"], a: "am reading", lesson: "Keyword 'At the moment' (ngay lúc này) dùng Hiện tại tiếp diễn. Cấu trúc: 'am/is/are + V-ing'. Chủ ngữ 'I' đi với 'am'." },
+            { type: "multiple_choice", q: "When I was young, I ___ up early every morning.", options: ["get", "got", "will get"], a: "got", lesson: "Keyword 'When I was young' xác định ngữ cảnh quá khứ. Dùng Quá khứ đơn để kể lại thói quen cũ. V2 của 'get' là 'got'." },
+            { type: "multiple_choice", q: "Look! That man ___ to open your car door.", options: ["tries", "is trying", "tried"], a: "is trying", lesson: "Keyword 'Look!' báo hiệu hành động đang diễn ra. 'That man' là số ít nên dùng 'is' + động từ thêm 'ing' (trying)." },
+            { type: "multiple_choice", q: "I think it ___ rain this afternoon.", options: ["is", "will", "does"], a: "will", lesson: "Dùng 'will' để đưa ra một dự đoán mang tính cá nhân, thường đi kèm với các từ như 'I think', 'I believe'." },
+            { type: "multiple_choice", q: "She ___ coffee. She prefers tea.", options: ["doesn't like", "isn't liking", "didn't liked"], a: "doesn't like", lesson: "'Like' là động từ chỉ cảm xúc, không chia tiếp diễn. Dùng Hiện tại đơn để chỉ sở thích cố định. 'She' số ít dùng 'doesn't'." },
+            { type: "error_correction", q: "I am play football with my friends every Sunday.", a: "play", lesson: "Lỗi dư 'am'. Giải thích: 'Every Sunday' là thói quen nên dùng Hiện tại đơn với động từ thường, không dùng To be ở đây.", error_word: "am play" },
+            { type: "error_correction", q: "What did you bought at the mall yesterday?", a: "buy", lesson: "Lỗi chia động từ. Giải thích: Sau trợ động từ 'Did' trong câu hỏi, động từ chính bắt buộc phải về nguyên mẫu 'buy'.", error_word: "bought" },
+            { type: "error_correction", q: "The sun is rising in the East.", a: "rises", lesson: "Lỗi thì. Giải thích: Đây là sự thật hiển nhiên (luôn luôn đúng) nên phải dùng Hiện tại đơn 'rises', không dùng tiếp diễn.", error_word: "is rising" },
+            { type: "error_correction", q: "I will call you as soon as I will arrive.", a: "arrive", lesson: "Lỗi phối hợp. Giải thích: Sau các liên từ thời gian 'as soon as/when/if', ta chỉ dùng Hiện tại đơn (arrive) để nói về tương lai.", error_word: "will arrive" },
+            { type: "error_correction", q: "He is work in the garden at the moment.", a: "is working", lesson: "Lỗi thiếu 'ing'. Giải thích: 'At the moment' dùng Hiện tại tiếp diễn. Phải dùng cấu trúc 'be + V-ing' nên 'work' phải là 'working'.", error_word: "is work" },
+
+            // --- NHÓM 3: CÂU HỎI & TRẠNG TỪ (20 câu) ---
+            { type: "reorder", q: ["does", "often", "What", "do", "she", "?"], a: "What does she often do?", lesson: "Cấu trúc câu hỏi Hiện tại đơn: 'Wh-word + do/does + S + trạng từ tần suất + V nguyên mẫu?'." },
+            { type: "reorder", q: ["never", "He", "is", "late", "for", "school", "."], a: "He is never late for school.", lesson: "Quy tắc vị trí: Trạng từ tần suất (never) phải đứng SAU động từ 'To be' (is/am/are) nhưng đứng TRƯỚC động từ thường." },
+            { type: "reorder", q: ["will", "you", "Where", "be", "tomorrow", "?"], a: "Where will you be tomorrow?", lesson: "Câu hỏi Tương lai đơn: 'Wh-word + will + S + V nguyên mẫu?'. Ở đây 'be' giữ nguyên sau 'will'." },
+            { type: "reorder", q: ["doing", "are", "you", "now", "What", "?"], a: "What are you doing now?", lesson: "Câu hỏi Hiện tại tiếp diễn: 'Wh-word + am/is/are + S + V-ing?'. Từ khóa 'now' thường đặt ở cuối câu." },
+            { type: "reorder", q: ["Did", "you", "go", "out", "yesterday", "?"], a: "Did you go out yesterday?", lesson: "Câu hỏi Quá khứ đơn (yesterday). Khi mượn 'Did', động từ chính phải là nguyên mẫu 'go', không dùng 'went'." },
+            { type: "fill_blank", q: "My father (not/work) ___ in the garden now.", a: "is not working", lesson: "Dấu hiệu 'now' dùng Hiện tại tiếp diễn. Cấu trúc phủ định: 'is/am/are + not + V-ing'. 'My father' là số ít nên dùng 'is not'." },
+            { type: "fill_blank", q: "How often ___ she go to the gym?", a: "does", lesson: "Hỏi về mức độ thường xuyên ở Hiện tại đơn. Chủ ngữ 'She' là ngôi thứ 3 số ít nên dùng trợ động từ 'does'." },
+            { type: "fill_blank", q: "What ___ you (do) last weekend?", a: "did - do", lesson: "Dấu hiệu 'last weekend' dùng Quá khứ đơn. Cấu trúc câu hỏi mượn trợ động từ 'did' + chủ ngữ + động từ nguyên mẫu 'do'." },
+            { type: "fill_blank", q: "They (usually/not/walk) ___ to school.", a: "do not usually walk", lesson: "Phủ định Hiện tại đơn: 'S + do/does + not + trạng từ + V nguyên mẫu'. Chủ ngữ 'They' đi với 'do not'." },
+            { type: "fill_blank", q: "Listen! The baby (cry) ___.", a: "is crying", lesson: "Keyword 'Listen!' báo hiệu việc đang xảy ra. 'The baby' (số ít) dùng cấu trúc 'is + V-ing' -> 'is crying'." },
+            { type: "multiple_choice", q: "How often ___ you go to the cinema?", options: ["do", "does", "are"], a: "do", lesson: "Câu hỏi thói quen Hiện tại đơn. Với chủ ngữ 'You', ta phải dùng trợ động từ 'do', không dùng 'are' khi có động từ thường 'go'." },
+            { type: "multiple_choice", q: "Where ___ they last summer?", options: ["are", "were", "did"], a: "were", lesson: "Hỏi về nơi chốn/trạng thái ở Quá khứ (last summer). Với chủ ngữ số nhiều 'They', ta dùng To be quá khứ là 'were'." },
+            { type: "multiple_choice", q: "Look! The cat ___ on the table.", options: ["sits", "is sitting", "sitting"], a: "is sitting", lesson: "Keyword 'Look!' báo hiệu việc đang diễn ra. Cấu trúc Hiện tại tiếp diễn: 'is/am/are + V-ing'. 'The cat' dùng 'is'." },
+            { type: "multiple_choice", q: "She ___ gets up early on Sundays.", options: ["is", "never", "does"], a: "never", lesson: "Dùng trạng từ tần suất 'never' (không bao giờ) để bổ nghĩa cho động từ thường 'gets up'. KHÔNG dùng To be 'is' đứng trước động từ thường." },
+            { type: "multiple_choice", q: "Will they ___ us tomorrow?", options: ["visit", "visiting", "visited"], a: "visit", lesson: "Quy tắc Tương lai đơn: Sau trợ động từ 'will', động từ chính 'visit' phải luôn ở dạng nguyên mẫu, không thêm đuôi." },
+            { type: "error_correction", q: "How many sisters does you have?", a: "do", lesson: "Lỗi trợ động từ. Giải thích: Chủ ngữ 'You' luôn đi với trợ động từ 'do', không bao giờ dùng 'does'.", error_word: "does" },
+            { type: "error_correction", q: "He is always go to school on time.", a: "goes", lesson: "Lỗi dư 'is'. Giải thích: Trong Hiện tại đơn với động từ thường 'go', ta chỉ chia động từ theo chủ ngữ 'He' thành 'goes', không dùng thêm To be.", error_word: "is always go" },
+            { type: "error_correction", q: "What was you doing at that time?", a: "were", lesson: "Lỗi chia To be. Giải thích: Trong tiếng Anh, chủ ngữ 'You' luôn luôn đi với 'were' ở quá khứ, không dùng 'was' dù là 1 người hay nhiều người.", error_word: "was" },
+            { type: "error_correction", q: "She not often eats breakfast.", a: "does not", lesson: "Lỗi phủ định. Giải thích: Trong Hiện tại đơn, muốn phủ định động từ thường phải mượn trợ động từ 'does' (cho chủ ngữ She) rồi mới thêm 'not'.", error_word: "not" },
+            { type: "error_correction", q: "Did she saw the teacher yesterday?", a: "see", lesson: "Lỗi chia V2. Giải thích: Khi câu hỏi đã có trợ động từ 'Did', động từ chính phải trả về nguyên mẫu 'see', không được dùng 'saw'.", error_word: "saw" },
+
+            // --- NHÓM 4: PHÂN BIỆT THÌ (MIXED) (20 câu) ---
+            { type: "reorder", q: ["Usually", ",", "I", "cycle", "to", "school", "."], a: "Usually, I cycle to school.", lesson: "Keyword 'Usually' (thường xuyên) chỉ thói quen lặp lại nên ta dùng thì Hiện tại đơn." },
+            { type: "reorder", q: ["But", "today", ",", "I", "am", "walking", "."], a: "But today, I am walking.", lesson: "Keyword 'today' (hôm nay) chỉ hành động tạm thời, khác với thói quen hàng ngày nên ta dùng Hiện tại tiếp diễn." },
+            { type: "reorder", q: ["Did", "you", "see", "the", "movie", "last", "night", "?"], a: "Did you see the movie last night?", lesson: "Câu hỏi quá khứ (last night). Cấu trúc: 'Did + S + V nguyên mẫu?'. Trạng từ thời gian đứng cuối câu." },
+            { type: "reorder", q: ["I", "will", "be", "a", "doctor", "some", "day", "."], a: "I will be a doctor some day.", lesson: "Thì Tương lai đơn dùng để nói về một ước mơ hoặc dự định trong tương lai xa (some day - một ngày nào đó)." },
+            { type: "reorder", q: ["Look", "!", "It", "is", "starting", "to", "rain", "."], a: "Look ! It is starting to rain.", lesson: "Dùng Hiện tại tiếp diễn với 'Look!' để diễn tả một sự việc vừa bắt đầu xảy ra ngay tại thời điểm nói." },
+            { type: "fill_blank", q: "Usually I (play) ___ soccer, but today I (stay) ___ home.", a: "play - am staying", lesson: "Phân biệt: Vế 1 là thói quen (HTĐ -> play), vế 2 là ngoại lệ chỉ xảy ra hôm nay (HTTD -> am staying)." },
+            { type: "fill_blank", q: "Last year I (be) ___ a student, now I (be) ___ a teacher.", a: "was - am", lesson: "Phân biệt thời gian: 'Last year' dùng Quá khứ (I was), 'now' dùng Hiện tại (I am)." },
+            { type: "fill_blank", q: "I (buy) ___ a car tomorrow if I have money.", a: "will buy", lesson: "Câu điều kiện loại 1: Nói về khả năng ở tương lai. Vế chính dùng 'will + V nguyên mẫu' (will buy)." },
+            { type: "fill_blank", q: "They (not/go) ___ to the park yesterday.", a: "did not go", lesson: "Keyword 'yesterday' dùng Quá khứ đơn phủ định. Cấu trúc: 'did not + V nguyên mẫu'." },
+            { type: "fill_blank", q: "Listen! The birds (sing) ___.", a: "are singing", lesson: "Keyword 'Listen!' dùng Hiện tại tiếp diễn. 'The birds' số nhiều nên dùng 'are singing'." },
+            { type: "multiple_choice", q: "Next year, my family ___ to Da Lat.", options: ["moves", "moved", "will move"], a: "will move", lesson: "Keyword 'Next year' (năm tới) là thời gian trong tương lai nên dùng Tương lai đơn 'will move'." },
+            { type: "multiple_choice", q: "___ he often play football?", options: ["Does", "Do", "Is"], a: "Does", lesson: "Câu hỏi thói quen (HTĐ). Chủ ngữ 'he' số ít nên dùng trợ động từ 'Does'. Không dùng 'Is' vì có động từ thường 'play'." },
+            { type: "multiple_choice", q: "The birds ___ away yesterday.", options: ["fly", "flew", "flown"], a: "flew", lesson: "Keyword 'yesterday' dùng Quá khứ đơn. 'Fly' là động từ bất quy tắc, cột 2 (V2) của nó là 'flew'." },
+            { type: "multiple_choice", q: "Be quiet! The baby ___.", options: ["sleeps", "is sleeping", "slept"], a: "is sleeping", lesson: "Câu mệnh lệnh 'Be quiet!' (Hãy im lặng) báo hiệu hành động đang diễn ra nên dùng Hiện tại tiếp diễn 'is sleeping'." },
+            { type: "multiple_choice", q: "If we recycle, we ___ trees.", options: ["save", "will save", "saved"], a: "will save", lesson: "Câu điều kiện loại 1: Diễn tả kết quả có thể xảy ra ở tương lai. Vế chính dùng 'will + V nguyên mẫu'." },
+            { type: "error_correction", q: "Yesterday I go to the cinema.", a: "went", lesson: "Lỗi thì. Giải thích: 'Yesterday' là quá khứ nên động từ 'go' phải chuyển sang cột 2 là 'went'.", error_word: "go" },
+            { type: "error_correction", q: "Look! The bus comes.", a: "is coming", lesson: "Lỗi thì. Giải thích: Với dấu hiệu 'Look!', hành động đang xảy ra ngay lúc nói nên phải dùng Hiện tại tiếp diễn 'is coming'.", error_word: "comes" },
+            { type: "error_correction", q: "I will meets you next week.", a: "meet", lesson: "Lỗi chia động từ. Giải thích: Sau trợ động từ 'will', động từ chính 'meet' luôn ở dạng nguyên mẫu, không được thêm 's'.", error_word: "meets" },
+            { type: "error_correction", q: "He doesn't likes coffee.", a: "like", lesson: "Lỗi dư 's'. Giải thích: Khi đã có trợ động từ 'doesn't', động từ chính 'like' phải bỏ 's' để trở về dạng nguyên mẫu.", error_word: "likes" },
+            // --- NHÓM XÂY DỰNG CÂU (SENTENCE BUILDING) ---
+            { type: "fill_blank", q: "She / often / go / to school / by bus.", a: "She often goes to school by bus.", lesson: "Bước 1: 'Often' dùng Hiện tại đơn. Bước 2: Chủ ngữ 'She' số ít nên 'go' thêm 'es' thành 'goes'. Bước 3: Viết lại cả câu." },
+            { type: "fill_blank", q: "They / play / soccer / in the park / now.", a: "They are playing soccer in the park now.", lesson: "Bước 1: 'Now' dùng Hiện tại tiếp diễn. Bước 2: 'They' đi với 'are', động từ thêm 'ing' thành 'playing'." },
+            { type: "fill_blank", q: "I / not / watch / TV / last night.", a: "I did not watch TV last night.", lesson: "Bước 1: 'Last night' dùng Quá khứ đơn. Bước 2: Câu phủ định mượn trợ động từ 'did' + 'not' + động từ nguyên mẫu 'watch'." },
+            { type: "fill_blank", q: "We / visit / Da Lat / next summer.", a: "We will visit Da Lat next summer.", lesson: "Bước 1: 'Next summer' dùng Tương lai đơn. Bước 2: Cấu trúc 'will + V nguyên mẫu' để nói về kế hoạch tương lai." },
+            { type: "fill_blank", q: "He / can / swim / when / he / be / five.", a: "He could swim when he was five.", lesson: "Bước 1: Kể về khả năng trong quá khứ nên 'can' chuyển thành 'could'. Bước 2: To be của 'he' ở quá khứ là 'was'." },
+            { type: "fill_blank", q: "You / must / wash / your hands / before / meals.", a: "You must wash your hands before meals.", lesson: "Bước 1: Dùng 'must' cho lời khuyên bắt buộc. Bước 2: Sau 'must' giữ nguyên động từ 'wash' và viết lại câu." },
+            { type: "fill_blank", q: "It / be / very cold / yesterday.", a: "It was very cold yesterday.", lesson: "Bước 1: 'Yesterday' dùng Quá khứ đơn. Bước 2: Động từ To be đi với chủ ngữ 'It' ở quá khứ là 'was'." },
+            { type: "fill_blank", q: "What / you / do / at the moment?", a: "What are you doing at the moment?", lesson: "Bước 1: 'At the moment' dùng Hiện tại tiếp diễn. Bước 2: Đây là câu hỏi, đảo 'are' lên trước 'you' và thêm 'ing' vào 'do'." },
+            { type: "fill_blank", q: "They / not / have / classes / on Sundays.", a: "They do not have classes on Sundays.", lesson: "Bước 1: Thói quen dùng Hiện tại đơn. Bước 2: Phủ định của 'They' mượn trợ động từ 'do not', động từ 'have' nguyên mẫu." },
+            { type: "fill_blank", q: "I / promise / I / help / you.", a: "I promise I will help you.", lesson: "Bước 1: 'Promise' (hứa) là dấu hiệu của Tương lai đơn. Bước 2: Dùng cấu trúc 'will + help'." },
+            { type: "fill_blank", q: "My father / read / newspaper / every morning.", a: "My father reads newspaper every morning.", lesson: "Bước 1: 'Every morning' dùng Hiện tại đơn. Bước 2: 'My father' là số ít nên động từ 'read' phải thêm 's'." },
+            { type: "fill_blank", q: "Look! / The baby / cry.", a: "Look! The baby is crying.", lesson: "Bước 1: 'Look!' dùng Hiện tại tiếp diễn. Bước 2: 'The baby' số ít dùng 'is', động từ 'cry' thêm 'ing' thành 'is crying'." },
+            { type: "fill_blank", q: "We / move / to a new house / two weeks ago.", a: "We moved to a new house two weeks ago.", lesson: "Bước 1: 'Two weeks ago' dùng Quá khứ đơn. Bước 2: 'Move' là động từ có quy tắc, ta thêm đuôi 'd' thành 'moved'." },
+            { type: "fill_blank", q: "You / should / eat / more / fruit.", a: "You should eat more fruit.", lesson: "Bước 1: Đưa ra lời khuyên dùng 'should'. Bước 2: Sau 'should' là động từ nguyên mẫu không chia." },
+            { type: "fill_blank", q: "She / not / come / to the party / tomorrow.", a: "She will not come to the party tomorrow.", lesson: "Bước 1: 'Tomorrow' dùng Tương lai đơn. Bước 2: Câu phủ định là 'will not' (hoặc won't) + động từ nguyên mẫu." },
+            { type: "error_correction", q: "Are you go to school yesterday?", a: "Did", lesson: "Lỗi trợ động từ. Giải thích: Để hỏi một hành động trong quá khứ (yesterday), ta dùng trợ động từ 'Did', không dùng 'Are'.", error_word: "Are" }
+          ],
+        }
+      },
+      conditionals: {
+        title: "Câu điều kiện loại 1", icon: "🔀",
+        theory: `<strong>1. CÔNG THỨC VÀNG (GOLDEN STRUCTURE):</strong><br>
+        Câu điều kiện gồm 2 mệnh đề: <i>Mệnh đề If (Điều kiện)</i> và <i>Mệnh đề chính (Kết quả)</i>.<br>
+        • <strong>Vế IF:</strong> If + S + V(s/es) —> <strong>Hiện tại đơn</strong><br>
+        • <strong>Vế CHÍNH:</strong> S + will/won't + V-inf —> <strong>Tương lai đơn</strong><br>
+        • VD: If it <u>rains</u>, we <u>will stay</u> at home. (Nếu trời mưa, chúng ta sẽ ở nhà).<br><br>
+
+        <strong>2. CÁCH DÙNG CHI TIẾT (USAGE):</strong><br>
+        • <strong>Dự đoán kết quả:</strong> If you study hard, you will pass the exam. (Nếu bạn học chăm, bạn sẽ đậu kỳ thi).<br>
+        • <strong>Lời cảnh báo:</strong> If you touch that dog, it will bite you! (Nếu bạn chạm vào con chó đó, nó sẽ cắn bạn đấy!).<br>
+        • <strong>Lời hứa/đề nghị:</strong> If you help me, I will give you a gift. (Nếu bạn giúp tôi, tôi sẽ tặng bạn một món quà).<br>
+        • <strong>Chủ đề môi trường:</strong> If we recycle more, we will save the Earth. (Nếu chúng ta tái chế nhiều hơn, chúng ta sẽ cứu Trái Đất).<br><br>
+
+        <strong>3. BIẾN THỂ PHỦ ĐỊNH (NEGATIVE FORM):</strong><br>
+        • <strong>Vế IF:</strong> Dùng don't/doesn't + V-inf. (Nếu... không...)<br>
+        • <strong>Vế CHÍNH:</strong> Dùng won't + V-inf. (Sẽ không...)<br>
+        • VD: If she <u>doesn't hurry</u>, she <u>won't catch</u> the bus. (Nếu cô ấy không khẩn trương, cô ấy sẽ không bắt kịp xe buýt).<br>
+        • VD: If it <u>isn't</u> sunny, we <u>won't go</u> camping. (Nếu trời không nắng, chúng tôi sẽ không đi cắm trại).<br><br>
+
+        <strong>4. VỊ TRÍ MỆNH ĐỀ & DẤU PHẨY:</strong><br>
+        • <strong>If đứng đầu:</strong> Phải có dấu phẩy (,) ở giữa câu.<br>
+        • VD: <u>If</u> I have money<strong>,</strong> I will buy a robot. (Nếu tôi có tiền, tôi sẽ mua một chú rô-bốt).<br>
+        • <strong>If đứng giữa:</strong> Không dùng dấu phẩy.<br>
+        • VD: I will buy a robot <u>if</u> I have money. (Tôi sẽ mua một chú rô-bốt nếu tôi có tiền).<br><br>
+
+        <strong>5. LỖI SAI "KINH ĐIỂN" CẦN TRÁNH:</strong><br>
+        • ❌ <strong>Lỗi 1:</strong> Dùng 'will' trong vế If. (Sai: If it will rain...)<br>
+        • ✅ <strong>Sửa:</strong> Phải dùng Hiện tại đơn (Đúng: If it <u>rains</u>...).<br>
+        • ❌ <strong>Lỗi 2:</strong> Quên chia động từ vế If với chủ ngữ số ít (he/she/it).<br>
+        • ✅ <strong>Sửa:</strong> If she <u>goes</u> (không phải go).<br>
+        • ❌ <strong>Lỗi 3:</strong> Dùng V-ing sau 'will'. (Sai: will helping...)<br>
+        • ✅ <strong>Sửa:</strong> Sau 'will' luôn là động từ nguyên mẫu (will <u>help</u>).`,
+        levels: {
+          easy: [
+            // --- NHÓM 1: CƠ BẢN (TRỌNG TÂM VẾ CHÍNH - WILL) ---
+            { type: "multiple_choice", q: "If it rains, I ___ stay at home.", options: ["will", "would", "stayed"], a: "will", lesson: "Đây là vế Chính (kết quả). Với câu điều kiện loại 1, vế chính phải dùng công thức 'will + V nguyên mẫu' (will stay)." },
+            { type: "fill_blank", q: "If you eat too much, you (be) ___ sick.", a: "will be", lesson: "Vế Chính diễn tả kết quả sẽ xảy ra. Ta dùng 'will' cộng với động từ nguyên mẫu của 'am/is/are' là 'be' thành 'will be'." },
+            { type: "fill_blank", q: "If I have time, I (visit) ___ you.", a: "will visit", lesson: "Vế IF đã chia hiện tại đơn (have), thì vế Chính (kết quả) phải dùng 'will + V nguyên mẫu' (will visit)." },
+            { type: "multiple_choice", q: "If you help me, I ___ happy.", options: ["will be", "am", "was"], a: "will be", lesson: "Vế Chính diễn tả kết quả ở tương lai. Ta dùng 'will be' (sẽ trở nên...) để chỉ trạng thái hạnh phúc." },
+            { type: "fill_blank", q: "If the sun shines, we (go) ___ to the park.", a: "will go", lesson: "Vế Chính của câu điều kiện loại 1 dùng để chỉ hành động 'sẽ' xảy ra, ta chia là 'will' + động từ nguyên mẫu 'go'." },
+
+            // --- NHÓM 2: CHIA ĐỘNG TỪ VẾ IF (HIỆN TẠI ĐƠN) ---
+            { type: "multiple_choice", q: "If she ___ hard, she will pass the exam.", options: ["study", "studies", "will study"], a: "studies", lesson: "Đây là vế IF. Ta dùng Hiện tại đơn. Vì chủ ngữ 'She' là số ít nên động từ 'study' phải đổi thành 'studies'." },
+            { type: "multiple_choice", q: "If we ___ trees, the air will be cleaner.", options: ["plant", "plants", "planted"], a: "plant", lesson: "Vế IF dùng Hiện tại đơn. Chủ ngữ 'We' (chúng ta) là số nhiều nên động từ 'plant' giữ nguyên mẫu, không thêm s." },
+            { type: "multiple_choice", q: "If you ___ up early, you won't be late.", options: ["get", "gets", "will get"], a: "get", lesson: "Mệnh đề IF tuyệt đối KHÔNG dùng 'will'. Với chủ ngữ 'You', ta dùng động từ ở dạng nguyên mẫu là 'get'." },
+            { type: "fill_blank", q: "If he (have) ___ a robot, he will be lazy.", a: "has", lesson: "Vế IF dùng Hiện tại đơn. Chủ ngữ 'He' (anh ấy) là số ít nên động từ 'have' phải chuyển thành 'has'." },
+
+            // --- NHÓM 3: PHỦ ĐỊNH (DON'T/DOESN'T & WON'T) ---
+            { type: "multiple_choice", q: "If they don't hurry, they ___ miss the bus.", options: ["will", "would", "are"], a: "will", lesson: "Vế IF đang ở dạng phủ định (don't hurry), vế Chính vẫn chia bình thường theo công thức 'will + V nguyên mẫu'." },
+            { type: "multiple_choice", q: "If you don't study, you ___ pass the test.", options: ["won't", "don't", "not"], a: "won't", lesson: "Vế Chính phủ định mang nghĩa 'sẽ không'. Ta dùng 'will not' hoặc viết tắt là 'won't' đứng trước động từ 'pass'." },
+            { type: "fill_blank", q: "If the river (not/be) ___ dirty, the fish will live.", a: "is not", lesson: "Phủ định vế IF với động từ To be. 'The river' là số ít nên dùng 'is not'. (Có thể dùng isn't)." },
+            { type: "multiple_choice", q: "If she doesn't come, we ___ start the party.", options: ["won't", "will", "doesn't"], a: "won't", lesson: "Vế Chính diễn tả kết quả 'sẽ không' xảy ra nếu cô ấy không đến. Ta dùng 'won't' (viết tắt của will not)." },
+
+            // --- NHÓM 4: CHỦ ĐỀ GLOBAL SUCCESS (MÔI TRƯỜNG & ROBOT) - CHI TIẾT ---
+            { type: "multiple_choice", q: "If we recycle paper, we ___ trees.", options: ["save", "will save", "saved"], a: "will save", lesson: "Đây là vế Chính (kết quả). Theo công thức loại 1, vế chính phải dùng 'will + V nguyên mẫu' (will save)." },
+            { type: "fill_blank", q: "If people (use) ___ less water, they will save money.", a: "use", lesson: "Đây là vế IF. Ta dùng Hiện tại đơn. Vì 'people' là số nhiều nên động từ 'use' giữ nguyên, không thêm s." },
+            { type: "multiple_choice", q: "If the robot ___ out of battery, it will stop.", options: ["run", "runs", "will run"], a: "runs", lesson: "Vế IF dùng Hiện tại đơn. 'The robot' là vật số ít nên động từ 'run' phải thêm 's' thành 'runs'." },
+            { type: "multiple_choice", q: "If we walk to school, we ___ help the environment.", options: ["will", "do", "are"], a: "will", lesson: "Vế Chính (kết quả) chỉ một việc sẽ xảy ra nên ta dùng 'will' đứng trước động từ 'help'." },
+            { type: "multiple_choice", q: "If he ___ a lot of water, he will be healthy.", options: ["drink", "drinks", "drinking"], a: "drinks", lesson: "Vế IF dùng Hiện tại đơn. Với chủ ngữ số ít là 'He', động từ 'drink' phải thêm 's' thành 'drinks'." },
+            { type: "fill_blank", q: "If you don't go now, you (be) ___ late for class.", a: "will be", lesson: "Vế Chính (kết quả) phải dùng 'will + V nguyên mẫu'. Động từ nguyên mẫu của 'am/is/are' chính là 'be' -> will be." },
+            { type: "multiple_choice", q: "If I see a robot, I ___ take a photo.", options: ["will", "am", "was"], a: "will", lesson: "Vế Chính diễn tả một hành động sẽ thực hiện khi thấy robot, ta chọn 'will' (sẽ)." },
+            { type: "fill_blank", q: "If she (cook) ___ dinner, I will wash the dishes.", a: "cooks", lesson: "Vế IF dùng Hiện tại đơn. 'She' là chủ ngữ số ít nên ta phải thêm 's' vào sau động từ 'cook'." },
+            { type: "multiple_choice", q: "If they ___ to the gym, they will feel better.", options: ["go", "goes", "will go"], a: "go", lesson: "Vế IF dùng Hiện tại đơn. Chủ ngữ 'They' (họ) là số nhiều nên động từ 'go' giữ nguyên mẫu." },
+            { type: "fill_blank", q: "If you (not/clean) ___ your room, your mom will be angry.", a: "don't clean", lesson: "Phủ định của vế IF. Với chủ ngữ 'You', ta mượn trợ động từ 'don't' rồi cộng động từ nguyên mẫu 'clean'." },
+            { type: "multiple_choice", q: "If the weather is good, we ___ go camping.", options: ["will", "won't", "is"], a: "will", lesson: "Vế Chính chỉ kết quả có thể xảy ra. Nếu thời tiết tốt thì chúng ta 'sẽ' (will) đi cắm trại." },
+            { type: "fill_blank", q: "If the students (plant) ___ flowers, the school will look beautiful.", a: "plant", lesson: "Vế IF dùng Hiện tại đơn. 'The students' có 's' là số nhiều nên động từ 'plant' giữ nguyên, không thêm s." },
+            { type: "multiple_choice", q: "If it is cold, I ___ wear a coat.", options: ["will", "won't", "do"], a: "will", lesson: "Vế Chính diễn tả kết quả. Nếu trời lạnh thì tôi 'sẽ' (will) mặc áo khoác." },
+            { type: "fill_blank", q: "If you (buy) ___ this book, you will learn a lot.", a: "buy", lesson: "Vế IF dùng Hiện tại đơn. Chủ ngữ là 'You' nên động từ 'buy' để nguyên mẫu, không chia gì cả." },
+            { type: "multiple_choice", q: "If we use reusable bags, we ___ less plastic.", options: ["will use", "used", "uses"], a: "will use", lesson: "Vế Chính diễn tả kết quả trong tương lai, dùng công thức 'will + V nguyên mẫu' (will use)." },
+            { type: "fill_blank", q: "If he (not/work) ___ hard, he will fail the exam.", a: "doesn't work", lesson: "Phủ định của vế IF. Vì 'He' là số ít nên ta mượn trợ động từ 'doesn't' + động từ nguyên mẫu 'work'." },
+            { type: "multiple_choice", q: "If they play soccer, they ___ tired.", options: ["will be", "is", "are"], a: "will be", lesson: "Vế Chính phải dùng 'will + V nguyên mẫu'. Ở đây là 'will be' (sẽ bị mệt)." },
+            { type: "fill_blank", q: "If she (have) ___ a lot of money, she will travel.", a: "has", lesson: "Vế IF dùng Hiện tại đơn. Với chủ ngữ số ít là 'She', động từ 'have' phải biến đổi thành 'has'." },
+            { type: "multiple_choice", q: "If the teacher ___ slowly, we will understand.", options: ["speak", "speaks", "will speak"], a: "speaks", lesson: "Vế IF dùng Hiện tại đơn. 'The teacher' (giáo viên) là số ít nên động từ 'speak' phải thêm 's'." },
+            { type: "fill_blank", q: "If we don't save water, there (not/be) ___ enough in the future.", a: "will not be", lesson: "Vế Chính ở dạng phủ định (sẽ không có). Ta dùng 'will not + V nguyên mẫu (be)' hoặc viết tắt là 'won't be'." },
+            { type: "multiple_choice", q: "If you eat an apple every day, you ___ healthy.", options: ["will stay", "stay", "stayed"], a: "will stay", lesson: "Vế Chính chỉ kết quả tương lai của một thói quen tốt, ta dùng 'will + V nguyên mẫu' (will stay)." },
+            { type: "fill_blank", q: "If the cat (see) ___ a mouse, it will catch it.", a: "sees", lesson: "Vế IF dùng Hiện tại đơn. 'The cat' (con mèo) là con vật số ít nên động từ 'see' phải thêm 's' thành 'sees'." },
+            { type: "multiple_choice", q: "If you are lazy, you ___ get good marks.", options: ["won't", "will", "don't"], a: "won't", lesson: "Vế Chính phủ định. Nếu lười thì bạn 'sẽ không' (won't) được điểm cao." },
+            { type: "fill_blank", q: "If it (be) ___ sunny tomorrow, we will go swimming.", a: "is", lesson: "Vế IF dùng Hiện tại đơn. Động từ 'be' chia theo chủ ngữ 'It' sẽ là 'is'." },
+            { type: "multiple_choice", q: "If the robot ___ all the housework, I will be happy.", options: ["does", "do", "doing"], a: "does", lesson: "Vế IF dùng Hiện tại đơn. 'The robot' số ít nên ta dùng động từ 'does' (thêm es vào sau do)." },
+            { type: "fill_blank", q: "If you (help) ___ me, I will give you a candy.", a: "help", lesson: "Vế IF dùng Hiện tại đơn. Chủ ngữ 'You' đi với động từ nguyên mẫu 'help', không cần thêm gì." },
+            { type: "multiple_choice", q: "If we turn off the lights, we ___ electricity.", options: ["will save", "save", "saving"], a: "will save", lesson: "Vế Chính (kết quả). Nếu tắt đèn, chúng ta 'sẽ' (will) tiết kiệm được điện (save)." },
+            { type: "fill_blank", q: "If she (finish) ___ her homework, she will watch TV.", a: "finishes", lesson: "Vế IF hiện tại đơn. 'She' là số ít, động từ 'finish' kết thúc bằng đuôi 'sh' nên ta phải thêm 'es'." },
+            { type: "multiple_choice", q: "If they stay up late, they ___ sleepy tomorrow.", options: ["will be", "be", "are"], a: "will be", lesson: "Vế Chính diễn tả kết quả tương lai. 'Sẽ bị buồn ngủ' ta dùng 'will be sleepy'." },
+            { type: "fill_blank", q: "If I (find) ___ your pen, I will tell you.", a: "find", lesson: "Vế IF hiện tại đơn. Với chủ ngữ là 'I', động từ 'find' giữ nguyên mẫu, không được thêm 'will' vào đây." },
+            { type: "multiple_choice", q: "If people ___ less paper, they will save trees.", options: ["use", "uses", "using"], a: "use", lesson: "Vế IF dùng Hiện tại đơn. 'People' (mọi người) là danh từ số nhiều nên động từ 'use' giữ nguyên mẫu." },
+            { type: "fill_blank", q: "If you (be) ___ late, the teacher will be angry.", a: "are", lesson: "Vế IF dùng Hiện tại đơn. Động từ 'be' chia theo chủ ngữ 'You' phải là 'are'." },
+            { type: "multiple_choice", q: "If he ___ more fruit, he will be strong.", options: ["eats", "eat", "will eat"], a: "eats", lesson: "Vế IF dùng Hiện tại đơn. Chủ ngữ 'He' số ít nên động từ 'eat' phải thêm 's' thành 'eats'." }
+          ],
+          medium: [
+            // --- NHÓM 1: FILL IN THE BLANK (CHIA ĐỘNG TỪ PHỐI HỢP) ---
+            { type: "fill_blank", q: "If the air (be) ___ dirty, we will have breathing problems.", a: "is", lesson: "Vế IF chia Hiện tại đơn. 'The air' là danh từ không đếm được (tương đương số ít) nên to be chia là 'is'." },
+            { type: "multiple_choice", q: "If we use less electricity, we ___ money.", options: ["save", "will save", "will saves"], a: "will save", lesson: "Đây là vế kết quả (mệnh đề chính). Ta phải dùng công thức 'will + động từ nguyên mẫu' (save)." },
+            { type: "fill_blank", q: "What will you do if you (find) ___ a wallet on the street?", a: "find", lesson: "Vế IF chia Hiện tại đơn. Với chủ ngữ 'You', động từ 'find' giữ nguyên mẫu, tuyệt đối không dùng 'will' ở đây." },
+            { type: "multiple_choice", q: "If she ___ up now, she will catch the early bus.", options: ["gets", "get", "will get"], a: "gets", lesson: "Vế IF chia Hiện tại đơn. Vì chủ ngữ là 'She' (số ít) nên động từ 'get' phải thêm 's' thành 'gets'." },
+            { type: "fill_blank", q: "If it (not/stop) ___ raining, we won't go out.", a: "doesn't stop", lesson: "Phủ định vế IF: Chủ ngữ 'It' là số ít nên mượn trợ động từ 'doesn't' + động từ nguyên mẫu (stop)." },
+            { type: "multiple_choice", q: "If you study hard, you ___ the entrance exam.", options: ["pass", "will pass", "passes"], a: "will pass", lesson: "Vế kết quả dùng 'will + V-inf'. Ý nghĩa: Nếu điều kiện học chăm xảy ra thì bạn 'sẽ' đậu kỳ thi." },
+            { type: "fill_blank", q: "If the sun (shine) ___, we will dry the clothes.", a: "shines", lesson: "Vế IF chia Hiện tại đơn. 'The sun' (Mặt trời) là chủ ngữ số ít nên động từ 'shine' phải thêm 's'." },
+            { type: "multiple_choice", q: "We will be late for school if the alarm clock ___.", options: ["doesn't go off", "don't go off", "won't go off"], a: "doesn't go off", lesson: "Vế IF chia Hiện tại đơn. 'The alarm clock' là vật số ít nên dùng phủ định 'doesn't' + V-inf." },
+            { type: "fill_blank", q: "If my brother (get) ___ a new job, he will buy a car.", a: "gets", lesson: "Vế IF chia Hiện tại đơn. 'My brother' (anh trai tôi) là số ít nên động từ 'get' phải thêm 's'." },
+            { type: "multiple_choice", q: "If we don't protect the forest, many animals ___ their homes.", options: ["lose", "will lose", "will loses"], a: "will lose", lesson: "Đây là vế kết quả: phải dùng 'will + động từ nguyên mẫu'. Ý chỉ động vật 'sẽ' bị mất nhà." },
+            { type: "fill_blank", q: "If you (press) ___ this button, the robot will start.", a: "press", lesson: "Vế IF chia Hiện tại đơn. Với chủ ngữ 'You', động từ 'press' giữ nguyên mẫu, không thêm 's' hay 'es'." },
+            { type: "multiple_choice", q: "Will you go to the cinema if you ___ your work early?", options: ["finish", "finishes", "will finish"], a: "finish", lesson: "Vế IF chia Hiện tại đơn. Chủ ngữ 'You' đi với động từ nguyên mẫu (finish). Lưu ý không dùng 'will' trong vế IF." },
+            { type: "fill_blank", q: "If people (not/throw) ___ rubbish everywhere, the park will be clean.", a: "don't throw", lesson: "Phủ định vế IF: 'People' (mọi người) là danh từ số nhiều nên dùng trợ động từ 'don't' + nguyên mẫu." },
+            { type: "multiple_choice", q: "If the weather is bad, the plane ___ off.", options: ["won't take", "doesn't take", "isn't take"], a: "won't take", lesson: "Vế kết quả phủ định: dùng 'won't + V-inf' (sẽ không cất cánh). Không dùng 'doesn't' cho vế chính này." },
+            { type: "fill_blank", q: "If you (not/clean) ___ your house, it will be very dirty.", a: "don't clean", lesson: "Phủ định vế IF hiện tại đơn: Chủ ngữ 'You' nên mượn trợ động từ 'don't' đi với động từ nguyên mẫu (clean)." },
+            // --- NHÓM 3: REORDER (SẮP XẾP CÂU DÀI) ---
+            { type: "reorder", q: ["if", "we", "die", "will", "The", "water", "pollute", "fish", "."], a: "The fish will die if we pollute water.", lesson: "If đứng giữa câu thì không dùng dấu phẩy ngăn cách." },
+            { type: "reorder", q: ["will", "If", "we", "more", "trees", "plant", ",", "be", "greener", "the", "school", "."], a: "If we plant more trees, the school will be greener.", lesson: "If đứng đầu câu phải có dấu phẩy ngăn cách giữa vế điều kiện và kết quả." },
+            { type: "reorder", q: ["you", "If", "give", "too", "food", "much", ",", "die", "will", "they", "."], a: "If you give too much food, they will die.", lesson: "Cấu trúc cảnh báo: If + Hiện tại đơn, S + will + V-inf." },
+            { type: "reorder", q: ["we", "environment", "the", "help", "will", "less", "if", "plastic", "use", "we", "."], a: "We will help the environment if we use less plastic.", lesson: "Vế chính dùng 'will help', vế If dùng 'use' hiện tại đơn." },
+
+            // --- NHÓM 4: ERROR CORRECTION (GIỮ LẠI CÁC CÂU TINH TÚY) ---
+            { type: "error_correction", q: "If the river isn't dirty, there is more fish.", a: "will be", lesson: "Lỗi vế chính: Kết quả phải dùng 'will + V-inf' để chỉ khả năng xảy ra.", error_word: "is" },
+            { type: "error_correction", q: "If we will waste paper, we won't save trees.", a: "waste", lesson: "Lỗi kinh điển: Mệnh đề If không được dùng 'will'.", error_word: "will waste" },
+            { type: "error_correction", q: "She will happy if her father buys her a robot.", a: "will be happy", lesson: "Lỗi thiếu động từ: Sau 'will' phải có động từ nguyên mẫu (be).", error_word: "will happy" },
+            { type: "error_correction", q: "If you doesn't study, you will fail the exam.", a: "don't study", lesson: "Lỗi hòa hợp chủ vị: 'You' phải đi với 'don't'.", error_word: "doesn't study" }
+          ],
+          hard: [
+            // --- NHÓM 2: CHIA ĐỘNG TỪ VỚI CHỦ NGỮ GÂY NHIỄU ---
+            { type: "multiple_choice", q: "If anyone ___ me, tell them I'm in the garden.", options: ["calls", "call", "will call"], a: "calls", lesson: "Bẫy chủ ngữ: 'Anyone/Someone' luôn chia động từ số ít (thêm s/es)." },
+            { type: "fill_blank", q: "If the ice in the Antarctic (melt) ___, the sea level will rise.", a: "melts", lesson: "Chủ đề môi trường: 'Ice' (băng) là danh từ không đếm được, chia số ít (melts)." },
+            { type: "multiple_choice", q: "If each student ___ a tree, the school will be greener.", options: ["plants", "plant", "will plant"], a: "plants", lesson: "Chủ ngữ có 'Each' (mỗi) luôn chia động từ số ít (plants)." },
+            { type: "fill_blank", q: "If your brother (not/pass) ___ the exam, what will he do?", a: "doesn't pass", lesson: "Phủ định vế If số ít: dùng 'doesn't' + động từ nguyên mẫu." },
+            // --- BỔ SUNG NHÓM 2: MULTIPLE CHOICE & FILL BLANK (HARD - NO UNLESS) ---
+            { type: "multiple_choice", q: "If the pair of shoes ___ too expensive, I won't buy them.", options: ["is", "are", "will be"], a: "is", lesson: "Chủ ngữ 'A pair of...' (một đôi) được tính là số ít, chia động từ là 'is'." },
+            { type: "fill_blank", q: "What (happen) ___ if nobody turns off the lights?", a: "will happen", lesson: "Câu hỏi vế chính: Wh-word + will + V-inf." },
+            { type: "multiple_choice", q: "If the local news ___ true, everyone will be very worried.", options: ["is", "are", "will be"], a: "is", lesson: "'News' là danh từ không đếm được, luôn chia động từ số ít." },
+            { type: "fill_blank", q: "If the team (win) ___ the match, they will celebrate all night.", a: "wins", lesson: "'The team' (đội bóng) là danh từ tập hợp, thường chia số ít trong ngữ pháp cơ bản." },
+            { type: "multiple_choice", q: "If you don't keep silent, you ___ the baby up.", options: ["will wake", "wake", "wakes"], a: "will wake", lesson: "Vế chính chỉ kết quả tương lai: dùng WILL + V-inf." },
+            { type: "fill_blank", q: "If anyone (have) ___ a question, they will raise their hand.", a: "has", lesson: "'Anyone' là đại từ bất định số ít, 'have' chuyển thành 'has'." },
+            { type: "multiple_choice", q: "If your family ___ to the beach, will you join them?", options: ["goes", "go", "will go"], a: "goes", lesson: "'Your family' tính là một đơn vị số ít ở vế If, chia động từ thêm 'es'." },
+            { type: "fill_blank", q: "Where (you/go) ___ if the weather is beautiful this weekend?", a: "will you go", lesson: "Cấu trúc câu hỏi vế chính: Will + S + V-inf?" },
+            { type: "multiple_choice", q: "If the police ___ the thief, he will go to jail.", options: ["catch", "catches", "will catch"], a: "catch", lesson: "Lưu ý: 'The police' luôn là danh từ số nhiều, động từ 'catch' giữ nguyên." },
+            { type: "fill_blank", q: "If there (be) ___ a power cut, the robots will stop working.", a: "is", lesson: "Vế If hiện tại đơn với cấu trúc 'There is' (số ít vì 'a power cut')." },
+            { type: "multiple_choice", q: "If mathematics ___ too difficult for him, he will ask the teacher.", options: ["is", "are", "will be"], a: "is", lesson: "Các môn học tận cùng là 's' (Maths, Physics...) vẫn chia động từ số ít." },
+            { type: "fill_blank", q: "If your friend (not/come) ___ to the party, will you be sad?", a: "doesn't come", lesson: "Phủ định vế If số ít: dùng 'doesn't' + V-inf." },
+
+            // --- NHÓM 3: SẮP XẾP CÂU PHỨC TẠP (REORDER) ---
+            { type: "reorder", q: ["will", "not", "If", "careful", ",", "the", "he", "is", "break", "he", "vase", "."], a: "If he is not careful, he will break the vase.", lesson: "Vế If phủ định với to be (is not careful), vế chính tương lai đơn." },
+            { type: "reorder", q: ["if", "be", "What", "pollute", "happen", "we", "will", "the", "water", "?"], a: "What will happen if we pollute the water ?", lesson: "Câu hỏi điều kiện: Wh-word + will + happen + if + mệnh đề HTĐ." },
+            { type: "reorder", q: ["the", "If", "is", "river", "dirty", ",", "die", "will", "more", "fish", "."], a: "If the river is dirty, more fish will die.", lesson: "Sắp xếp đúng vị trí dấu phẩy và vế kết quả (will die)." },
+
+            // --- NHÓM 4: BẪY TRỢ ĐỘNG TỪ & PHỐI HỢP THÌ ---
+            { type: "error_correction", q: "What will happen if we doesn't recycle?", a: "don't", lesson: "Mệnh đề If hiện tại đơn: Chủ ngữ 'we' đi với 'don't', không dùng 'doesn't'.", error_word: "doesn't" },
+            { type: "fill_blank", q: "If you ___ (not/tell) me the truth, I won't help you.", a: "don't tell", lesson: "Phủ định vế If: If + S + don't/doesn't + V-inf." },
+            { type: "error_correction", q: "If she doesn't hurry, she is late for the meeting.", a: "will be", lesson: "Lỗi thì vế chính: Phải dùng Tương lai đơn (will be) để chỉ kết quả có thể xảy ra.", error_word: "is" },
+            { type: "multiple_choice", q: "If you ___ the goldfish too much food, they will die.", options: ["give", "gives", "will give"], a: "give", lesson: "Mệnh đề If dùng hiện tại đơn, chủ ngữ 'You' đi với động từ nguyên mẫu." }
+          ]
+        }
+      },
+      superlatives: {
+        title: "So sánh nhất", icon: "🏆",
+        theory: `<strong>1. ĐỊNH NGHĨA & CÁCH DÙNG:</strong><br>
+• <strong>So sánh hơn:</strong> So sánh giữa 2 đối tượng (người, vật).<br>
+• <strong>So sánh nhất:</strong> So sánh từ 3 đối tượng trở lên để tìm ra cái nhất.<br><br>
+
+<strong>2. TÍNH TỪ NGẮN (SHORT ADJECTIVES):</strong><br>
+• So sánh hơn: <strong>adj + er + than</strong><br>
+• So sánh nhất: <strong>the + adj + est</strong><br><br>
+<strong>Danh sách 20 tính từ ngắn:</strong><br>
+1. tall -> taller -> the tallest (cao)<br>2. short -> shorter -> the shortest (thấp/ngắn)<br>3. big -> bigger -> the biggest (to)<br>4. small -> smaller -> the smallest (nhỏ)<br>5. long -> longer -> the longest (dài)<br>6. high -> higher -> the highest (cao - dùng cho vật)<br>7. fast -> faster -> the fastest (nhanh)<br>8. slow -> slower -> the slowest (chậm)<br>9. old -> older -> the oldest (già/cũ)<br>10. young -> younger -> the youngest (trẻ)<br>11. cheap -> cheaper -> the cheapest (rẻ)<br>12. cold -> colder -> the coldest (lạnh)<br>13. hot -> hotter -> the hottest (nóng)<br>14. strong -> stronger -> the strongest (mạnh)<br>15. weak -> weaker -> the weakest (yếu)<br>16. new -> newer -> the newest (mới)<br>17. deep -> deeper -> the deepest (sâu)<br>18. wide -> wider -> the widest (rộng)<br>19. large -> larger -> the largest (rộng lớn)<br>20. near -> nearer -> the nearest (gần)<br><br>
+
+<strong>3. TÍNH TỪ DÀI (LONG ADJECTIVES):</strong><br>
+• So sánh hơn: <strong>more + adj + than</strong><br>
+• So sánh nhất: <strong>the + most + adj</strong><br><br>
+<strong>Danh sách 20 tính từ dài:</strong><br>
+1. beautiful -> more beautiful -> the most beautiful (đẹp)<br>2. expensive -> more expensive -> the most expensive (đắt)<br>3. important -> more important -> the most important (quan trọng)<br>4. intelligent -> more intelligent -> the most intelligent (thông minh)<br>5. interesting -> more interesting -> the most interesting (thú vị)<br>6. difficult -> more difficult -> the most difficult (khó)<br>7. dangerous -> more dangerous -> the most dangerous (nguy hiểm)<br>8. famous -> more famous -> the most famous (nổi tiếng)<br>9. popular -> more popular -> the most popular (phổ biến)<br>10. modern -> more modern -> the most modern (hiện đại)<br>11. comfortable -> more comfortable -> the most comfortable (thoải mái)<br>12. delicious -> more delicious -> the most delicious (ngon miệng)<br>13. patient -> more patient -> the most patient (kiên nhẫn)<br>14. creative -> more creative -> the most creative (sáng tạo)<br>15. talented -> more talented -> the most talented (tài năng)<br>16. successful -> more successful -> the most successful (thành công)<br>17. powerful -> more powerful -> the most powerful (quyền lực)<br>18. terrible -> more terrible -> the most terrible (kinh khủng)<br>19. wonderful -> more wonderful -> the most wonderful (tuyệt vời)<br>20. attractive -> more attractive -> the most attractive (lôi cuốn)<br><br>
+
+<strong>4. BẤT QUY TẮC & CẤU TRÚC ĐI KÈM:</strong><br>
+• good -> <strong>better</strong> -> <strong>the best</strong> (tốt)<br>
+• bad -> <strong>worse</strong> -> <strong>the worst</strong> (tệ/xấu)<br>
+• far -> <strong>farther/further</strong> -> <strong>the farthest/furthest</strong> (xa)<br>
+• little -> <strong>less</strong> -> <strong>the least</strong> (ít)<br>
+• many/much -> <strong>more</strong> -> <strong>the most</strong> (nhiều)<br><br>
+• <strong>Lưu ý:</strong> So sánh hơn luôn đi với <strong>than</strong>. So sánh nhất luôn có <strong>the</strong> và thường đi với <strong>in</strong> (địa điểm số ít) hoặc <strong>of</strong> (nhóm số nhiều).<br>
+• <strong>Cấu trúc đặc biệt:</strong> One of the + so sánh nhất + Danh từ số nhiều (Ví dụ: One of the best students).`,
+        levels: {
+          easy: [
+            // 5 câu cũ (đã làm mới phần lesson cho dễ hiểu hơn)
+            { type: "multiple_choice", q: "Mount Everest is ___ mountain in the world.", options: ["the highest", "higher", "the most high"], a: "the highest", lesson: "Có 'in the world' (trên thế giới) -> dùng so sánh nhất. High là tính từ ngắn nên thêm đuôi -est." },
+            { type: "fill_blank", q: "This is (good) ___ movie I have ever seen.", a: "the best", lesson: "Cụm 'ever seen' (từng xem) -> dùng so sánh nhất. 'Good' đổi thành 'the best' chứ không thêm -est nha." },
+            { type: "multiple_choice", q: "She is ___ student in the class.", options: ["the most smart", "the smartest", "smarter"], a: "the smartest", lesson: "So sánh nhất của tính từ ngắn (smart): the + tính từ + est." },
+            { type: "fill_blank", q: "July is (hot) ___ month of the year in Viet Nam.", a: "the hottest", lesson: "Chữ 'Hot' có 1 nguyên âm kẹp giữa 2 phụ âm -> gấp đôi chữ 't' rồi mới thêm -est nhé." },
+            { type: "multiple_choice", q: "This is ___ book in the library.", options: ["the most interesting", "the interestingest", "more interesting"], a: "the most interesting", lesson: "Interesting là tính từ dài (đọc mỏi cả mồm) -> phải dùng 'the most' ở đằng trước." },
+
+            // 20 câu bổ sung (lồng ghép so sánh hơn + lesson cực dễ hiểu)
+            { type: "multiple_choice", q: "A car is ___ than a bicycle.", options: ["faster", "the fastest", "more fast"], a: "faster", lesson: "Thấy chữ 'than' (hơn) -> dùng so sánh hơn. Fast là tính từ ngắn nên thêm đuôi -er." },
+            { type: "fill_blank", q: "Who is (tall) ___ person in your family?", a: "the tallest", lesson: "So sánh một người với cả nhà -> dùng so sánh nhất: the + tall + est." },
+            { type: "multiple_choice", q: "My phone is ___ than yours.", options: ["the most expensive", "more expensive", "expensiver"], a: "more expensive", lesson: "Có 'than' -> dùng so sánh hơn. Expensive là tính từ dài nên phải dùng 'more'." },
+            { type: "fill_blank", q: "Winter is (cold) ___ than summer.", a: "colder", lesson: "So sánh 2 mùa với nhau và có 'than' -> dùng so sánh hơn: cold + er." },
+            { type: "multiple_choice", q: "He is ___ runner in the team.", options: ["the fastest", "faster", "the most fast"], a: "the fastest", lesson: "Chạy nhất cả đội -> dùng so sánh nhất. Fast + est." },
+            { type: "fill_blank", q: "This cake is (good) ___ than that one.", a: "better", lesson: "Có 'than' -> dùng so sánh hơn. 'Good' đổi thành 'better' (tốt hơn)." },
+            { type: "multiple_choice", q: "Elephants are ___ land animals.", options: ["the biggest", "bigger", "the most big"], a: "the biggest", lesson: "Voi to nhất trong các loài trên cạn -> dùng so sánh nhất. Big nhân đôi chữ 'g' thành biggest." },
+            { type: "fill_blank", q: "Learning English is (easy) ___ than learning Japanese.", a: "easier", lesson: "Có 'than' -> dùng so sánh hơn. Chữ 'y' dài đổi thành 'i' ngắn rồi thêm -er." },
+            { type: "multiple_choice", q: "This is ___ room in the hotel.", options: ["the most expensive", "more expensive", "expensiver"], a: "the most expensive", lesson: "Trong khách sạn có nhiều phòng, đây là phòng 'đắt nhất' -> dùng the most + tính từ dài." },
+            { type: "fill_blank", q: "A mouse is (small) ___ than a cat.", a: "smaller", lesson: "So sánh 2 con vật và có 'than' -> dùng so sánh hơn: small + er." },
+            { type: "multiple_choice", q: "The Sun is ___ than the Moon.", options: ["the hottest", "hotter", "more hot"], a: "hotter", lesson: "Có 'than' (hơn) -> dùng so sánh hơn. Hot nhân đôi chữ 't' thành hotter." },
+            { type: "fill_blank", q: "This is (cheap) ___ shirt in the store.", a: "the cheapest", lesson: "Rẻ nhất cửa hàng -> dùng so sánh nhất: the + cheap + est." },
+            { type: "multiple_choice", q: "She is ___ than her sister.", options: ["the most beautiful", "more beautiful", "beautifuler"], a: "more beautiful", lesson: "Có 'than' -> dùng so sánh hơn. Beautiful là tính từ dài nên dùng 'more'." },
+            { type: "fill_blank", q: "English is (easy) ___ language for me to learn.", a: "the easiest", lesson: "Dễ nhất đối với mình -> dùng so sánh nhất. Đổi 'y' thành 'i' rồi thêm -est." },
+            { type: "multiple_choice", q: "Health is ___ than money.", options: ["the most important", "more important", "importanter"], a: "more important", lesson: "Có 'than' -> dùng so sánh hơn. Important là tính từ dài nên dùng 'more'." },
+            { type: "fill_blank", q: "He is (rich) ___ man in this city.", a: "the richest", lesson: "Giàu nhất thành phố -> dùng so sánh nhất: the + rich + est." },
+            { type: "multiple_choice", q: "This film is ___ than the one we saw last week.", options: ["the most interesting", "more interesting", "interestinger"], a: "more interesting", lesson: "Có 'than' -> dùng so sánh hơn. Dùng 'more' cho tính từ dài." },
+            { type: "fill_blank", q: "The Nile is (long) ___ river in the world.", a: "the longest", lesson: "Dài nhất thế giới -> dùng so sánh nhất: the + long + est." },
+            { type: "multiple_choice", q: "My bedroom is ___ than the living room.", options: ["the smallest", "smaller", "more small"], a: "smaller", lesson: "So sánh 2 phòng và có 'than' -> dùng so sánh hơn: small + er." },
+            { type: "fill_blank", q: "That was (bad) ___ day of my life.", a: "the worst", lesson: "Tệ nhất đời -> dùng so sánh nhất. 'Bad' đổi thành 'the worst'." },
+            // Thêm tiếp vào mảng easy của bạn
+            { type: "multiple_choice", q: "A plane is ___ than a train.", options: ["faster", "the fastest", "more fast"], a: "faster", lesson: "Có chữ 'than' -> so sánh hơn. Fast là tính từ ngắn nên thêm đuôi -er." },
+            { type: "fill_blank", q: "This is (difficult) ___ exercise in the book.", a: "the most difficult", lesson: "Khó nhất cả cuốn sách -> dùng so sánh nhất. Difficult là tính từ dài nên thêm 'the most'." },
+            { type: "multiple_choice", q: "My father is ___ than my mother.", options: ["older", "the oldest", "more old"], a: "older", lesson: "So sánh 2 người và có 'than' -> dùng so sánh hơn. Old + er = older." },
+            { type: "fill_blank", q: "Health is (important) ___ thing in life.", a: "the most important", lesson: "Quan trọng nhất đời -> dùng so sánh nhất. Tính từ dài nên dùng 'the most'." },
+            { type: "multiple_choice", q: "Honey is ___ than sugar.", options: ["sweeter", "the sweetest", "more sweet"], a: "sweeter", lesson: "Có 'than' -> dùng so sánh hơn. Sweet là tính từ ngắn nên thêm đuôi -er." },
+            { type: "fill_blank", q: "Mount Everest is (high) ___ than Mount Fuji.", a: "higher", lesson: "So sánh 2 ngọn núi và có 'than' -> dùng so sánh hơn: high + er." },
+            { type: "multiple_choice", q: "Who is ___ singer in your country?", options: ["the most famous", "more famous", "famouser"], a: "the most famous", lesson: "Nổi tiếng nhất cả nước -> dùng so sánh nhất. Famous là tính từ dài nên đi với 'the most'." },
+            { type: "fill_blank", q: "An ocean is (deep) ___ than a lake.", a: "deeper", lesson: "Có 'than' -> dùng so sánh hơn. Deep (sâu) là tính từ ngắn nên thêm -er." },
+            { type: "multiple_choice", q: "This is ___ joke I've ever heard.", options: ["the funniest", "funnier", "the most funny"], a: "the funniest", lesson: "Vui nhất từng nghe -> dùng so sánh nhất. Tính từ kết thúc bằng 'y' thì đổi thành 'i' rồi thêm -est." },
+            { type: "fill_blank", q: "A diamond is (hard) ___ than a stone.", a: "harder", lesson: "So sánh 2 vật và có 'than' -> dùng so sánh hơn: hard + er." },
+            { type: "multiple_choice", q: "The Amazon is ___ river in the world.", options: ["the largest", "larger", "the most large"], a: "the largest", lesson: "Rộng nhất thế giới -> dùng so sánh nhất. Large có sẵn chữ 'e' rồi nên chỉ cần thêm -st." },
+            { type: "fill_blank", q: "Today is (hot) ___ than yesterday.", a: "hotter", lesson: "Có 'than' -> dùng so sánh hơn. Chữ Hot kẹp giữa 2 phụ âm nên phải gấp đôi chữ 't' thành hotter." },
+            { type: "multiple_choice", q: "This is ___ dress in the store.", options: ["the cheapest", "cheaper", "the most cheap"], a: "the cheapest", lesson: "Rẻ nhất cửa hàng -> dùng so sánh nhất. Cheap là tính từ ngắn nên thêm -est." },
+            { type: "fill_blank", q: "My house is (big) ___ than yours.", a: "bigger", lesson: "Có 'than' -> dùng so sánh hơn. Big kết thúc bằng Phụ-Nguyên-Phụ nên gấp đôi chữ 'g' thành bigger." },
+            { type: "multiple_choice", q: "Is French ___ than English?", options: ["more difficult", "the most difficult", "difficulter"], a: "more difficult", lesson: "Câu hỏi so sánh 2 thứ và có 'than' -> dùng so sánh hơn. Dùng 'more' cho tính từ dài." },
+            { type: "fill_blank", q: "She is (happy) ___ girl I know.", a: "the happiest", lesson: "Hạnh phúc nhất trong những người tôi biết -> dùng so sánh nhất. Đổi 'y' thành 'i' rồi thêm -est." },
+            { type: "multiple_choice", q: "Gold is ___ than silver.", options: ["more expensive", "the most expensive", "expensiver"], a: "more expensive", lesson: "Có 'than' -> dùng so sánh hơn. Expensive là tính từ dài nên dùng 'more'." },
+            { type: "fill_blank", q: "This is (bad) ___ food I've ever eaten.", a: "the worst", lesson: "Tệ nhất từng ăn -> dùng so sánh nhất bất quy tắc. 'Bad' phải đổi thành 'the worst'." },
+            { type: "multiple_choice", q: "The city is ___ than the countryside.", options: ["noisier", "the noisiest", "more noisy"], a: "noisier", lesson: "Có 'than' -> dùng so sánh hơn. Noisy tận cùng là 'y' nên đổi thành 'i' rồi thêm -er." },
+            { type: "fill_blank", q: "He is (smart) ___ boy in the class.", a: "the smartest", lesson: "Thông minh nhất lớp -> dùng so sánh nhất. Smart là tính từ ngắn nên thêm -est." }
+          ],
+          medium: [
+            // 4 câu gốc
+            { type: "error_correction", q: "He is the most tall boy in class.", a: "tallest", lesson: "Tall là tính từ ngắn (1 âm tiết) -> the + tallest. Không dùng 'most tall'.", error_word: "most tall" },
+            { type: "fill_blank", q: "This exercise is (difficult) ___ in the textbook.", a: "the most difficult", lesson: "Difficult là tính từ dài (3 âm tiết) -> dùng: the most + tính từ." },
+            { type: "reorder", q: ["in", "Who", "tallest", "the", "class", "is", "?"], a: "Who is the tallest in the class ?", lesson: "Cấu trúc: Who + is + the + so sánh nhất + in + nơi chốn?" },
+            { type: "error_correction", q: "This is the worse day of my life.", a: "worst", lesson: "Bất quy tắc: Bad -> the worst (tệ nhất). 'Worse' chỉ dùng khi có 'than'.", error_word: "worse" },
+
+            // Nhóm Sửa lỗi
+            { type: "error_correction", q: "She is the happyest girl I know.", a: "happiest", lesson: "Quy tắc 'y' dài: Đổi thành 'i' ngắn rồi mới thêm -est.", error_word: "happyest" },
+            { type: "error_correction", q: "A diamond is the harder than a stone.", a: "harder", lesson: "So sánh hơn (có than) thì KHÔNG dùng 'the' phía trước tính từ.", error_word: "the harder" },
+            { type: "error_correction", q: "That is the most baddest movie ever.", a: "worst", lesson: "Bad -> the worst. Đã dùng từ bất quy tắc thì không thêm 'most' hay 'est' nữa.", error_word: "most baddest" },
+            { type: "error_correction", q: "My brother is the more intelligent than me.", a: "more intelligent", lesson: "Có 'than' là so sánh hơn, không dùng 'the' ở đây.", error_word: "the more intelligent" },
+            { type: "error_correction", q: "He is the cleverest of the two brothers.", a: "cleverer", lesson: "Mẹo Hard/Medium: Chỉ có 2 người (two) -> dùng so sánh hơn (cleverer).", error_word: "cleverest" },
+
+            // Nhóm Sắp xếp
+            { type: "reorder", q: ["than", "Gold", "is", "expensive", "more", "silver", "."], a: "Gold is more expensive than silver .", lesson: "So sánh hơn tính từ dài: S1 + be + more + adj + than + S2." },
+            { type: "reorder", q: ["the", "What", "is", "expensive", "most", "car", "?"], a: "What is the most expensive car ?", lesson: "Câu hỏi: What + is + the most + tính từ dài + danh từ?" },
+            { type: "reorder", q: ["health", "Important", "is", "than", "more", "money", "."], a: "Health is more important than money .", lesson: "Tính từ dài (important) so sánh hơn phải có 'more' và 'than'." },
+            { type: "reorder", q: ["of", "the", "all", "He", "is", "fastest", "runners", "."], a: "He is the fastest of all runners .", lesson: "Cụm 'of all' là dấu hiệu của so sánh nhất." },
+
+            // Nhóm Điền từ
+            { type: "fill_blank", q: "This house is (large) ___ than mine.", a: "larger", lesson: "Có 'than' -> so sánh hơn. Large kết thúc bằng 'e' nên chỉ thêm 'r'." },
+            { type: "fill_blank", q: "It was (heavy) ___ rain of the decade.", a: "the heaviest", lesson: "Nặng nhất thập kỷ -> so sánh nhất. Đổi 'y' thành 'i' rồi thêm -est." },
+            { type: "fill_blank", q: "Who is (famous) ___ person in Viet Nam?", a: "the most famous", lesson: "Nổi tiếng nhất -> the most + famous (tính từ dài)." },
+            { type: "fill_blank", q: "The weather today is (bad) ___ than yesterday.", a: "worse", lesson: "So sánh hơn bất quy tắc: Bad -> worse (tệ hơn)." },
+
+            // Nhóm Trắc nghiệm
+            { type: "multiple_choice", q: "Which of these three girls is ___?", options: ["the prettier", "the prettiest", "most pretty"], a: "the prettiest", lesson: "So sánh 3 người trở lên -> dùng nhất. Pretty đổi 'y' thành 'i' + est." },
+            { type: "multiple_choice", q: "Your English is getting ___ every day.", options: ["better", "the best", "gooder"], a: "better", lesson: "Đang tốt dần lên (so với trước) -> dùng so sánh hơn: better." },
+            { type: "multiple_choice", q: "This room is ___ than the other one.", options: ["the most comfortable", "more comfortable", "comfortabler"], a: "more comfortable", lesson: "Thấy 'than' -> dùng More + tính từ dài (comfortable)." },
+
+            { type: "reorder", q: ["is", "the", "What", "subject", "easiest", "?"], a: "What is the easiest subject ?", lesson: "Cấu trúc câu hỏi: What + is + the + adj-est + N?" },
+            { type: "reorder", q: ["than", "My", "is", "older", "brother", "me", "."], a: "My brother is older than me .", lesson: "Cấu trúc so sánh hơn: S1 + be + adj-er + than + S2." },
+            { type: "reorder", q: ["the", "She", "is", "intelligent", "most", "girl", "."], a: "She is the most intelligent girl .", lesson: "Tính từ dài đứng sau 'the most' và đứng trước danh từ." },
+            { type: "reorder", q: ["of", "This", "is", "cheapest", "the", "all", "."], a: "This is the cheapest of all .", lesson: "Dùng 'the + adj-est + of all' để nhấn mạnh cái gì đó là nhất trong tất cả." },
+            { type: "reorder", q: ["more", "is", "Math", "difficult", "than", "English", "."], a: "Math is more difficult than English .", lesson: "So sánh hơn tính từ dài: more + adj + than." },
+
+            { type: "fill_blank", q: "A car is (expensive) ___ than a motorbike.", a: "more expensive", lesson: "Dấu hiệu 'than' -> dùng so sánh hơn. 'Expensive' là tính từ dài nên dùng 'more'." },
+            { type: "fill_blank", q: "He is (clever) ___ student in my class.", a: "the cleverest", lesson: "Clever là trường hợp đặc biệt (2 âm tiết đuôi -er), ta chia như tính từ ngắn: thêm -est." },
+            { type: "fill_blank", q: "The building is (modern) ___ than the old one.", a: "more modern", lesson: "Có 'than' -> so sánh hơn. 'Modern' là tính từ dài nên dùng 'more modern'." },
+            { type: "fill_blank", q: "This is (narrow) ___ road in the village.", a: "the narrowest", lesson: "Narrow (đuôi -ow) được tính như tính từ ngắn, so sánh nhất thêm đuôi -est." },
+            { type: "fill_blank", q: "My coffee is (cold) ___ than yours.", a: "colder", lesson: "So sánh hơn của tính từ ngắn: cold + er + than." },
+
+            { type: "multiple_choice", q: "The moon is ___ to the Earth than the sun.", options: ["closer", "the closest", "more close"], a: "closer", lesson: "Có 'than' -> dùng so sánh hơn. Close + r = closer." },
+            { type: "multiple_choice", q: "This is ___ puzzle I have ever solved.", options: ["the most simple", "the simplest", "more simple"], a: "the simplest", lesson: "Simple (đuôi -le) tính như tính từ ngắn. So sánh nhất dùng 'the simplest'." },
+            { type: "multiple_choice", q: "Doing exercise is ___ than watching TV.", options: ["healthier", "the healthiest", "more healthy"], a: "healthier", lesson: "Có 'than' -> so sánh hơn. 'Healthy' kết thúc bằng 'y' nên đổi thành 'i' rồi thêm -er." },
+            { type: "multiple_choice", q: "Who is ___ person in the world?", options: ["the bussiest", "the busiest", "busier"], a: "the busiest", lesson: "Bận rộn nhất thế giới -> so sánh nhất. 'Busy' đổi 'y' thành 'i' rồi thêm -est." },
+            { type: "multiple_choice", q: "That laptop is ___ than this one.", options: ["the best", "better", "gooder"], a: "better", lesson: "So sánh hơn của 'good' là 'better'. Không bao giờ có từ 'gooder' đâu nhé!" }
+          ],
+          hard: [
+            // 3 câu gốc (giữ nguyên để làm nền tảng)
+            { type: "reorder", q: ["the", "planet", "largest", "What", "Solar", "in", "is", "System", "the", "?"], a: "What is the largest planet in the Solar System ?", lesson: "Câu hỏi so sánh nhất: What + is + the + adj-est + in + địa điểm?" },
+            { type: "fill_blank", q: "Lan is (good) ___ singer of all. Nobody sings better than her.", a: "the best", lesson: "So sánh nhất bất quy tắc: good → the best. 'Of all' là dấu hiệu so sánh nhất." },
+            { type: "error_correction", q: "This is the more expensive hotel in the city.", a: "the most expensive", lesson: "Expensive là tính từ dài, so sánh nhất trong thành phố phải dùng 'the most expensive'.", error_word: "the more expensive" },
+
+            // --- 20 câu Hard đã điều chỉnh bám sát lý thuyết ---
+
+            // Nhóm 1: Cấu trúc "One of the..." (Trọng tâm lý thuyết mục 4)
+            { type: "fill_blank", q: "She is one of (creative) ___ students in our school.", a: "the most creative", lesson: "Cấu trúc: One of the + so sánh nhất + Danh từ số nhiều." },
+            { type: "error_correction", q: "He is one of the most successful businessman in the world.", a: "successful businessmen", lesson: "Sau 'One of the' phải dùng danh từ số nhiều (businessmen), không dùng số ít.", error_word: "successful businessman" },
+            { type: "reorder", q: ["is", "one", "of", "the", "intelligent", "most", "She", "students", "."], a: "She is one of the most intelligent students .", lesson: "Sắp xếp đúng vị trí: One of the + most + tính từ dài + danh từ số nhiều." },
+            { type: "fill_blank", q: "That is one of (bad) ___ mistakes I've ever made.", a: "the worst", lesson: "So sánh nhất bất quy tắc: bad -> the worst. Nhớ dùng sau 'one of'." },
+
+            // Nhóm 2: Phân biệt Hơn và Nhất dựa trên số lượng (Mục 1 lý thuyết)
+            { type: "error_correction", q: "Of the two brothers, Nam is the tallest.", a: "taller", lesson: "Lý thuyết mục 1: So sánh 2 đối tượng dùng so sánh HƠN (taller), không dùng nhất.", error_word: "tallest" },
+            { type: "multiple_choice", q: "Between the red car and the blue car, which is ___?", options: ["the cheapest", "cheaper", "most cheap"], a: "cheaper", lesson: "Chỉ có 2 chiếc xe nên ta dùng so sánh HƠN (cheaper)." },
+            { type: "fill_blank", q: "Out of my three friends, Lan is (talented) ___.", a: "the most talented", lesson: "Từ 3 người trở lên dùng so sánh nhất. Talented là tính từ dài -> the most talented." },
+
+            // Nhóm 3: Bẫy tính từ ngắn và dài (Mục 2 & 3)
+            { type: "error_correction", q: "She is the most beautifulest girl here.", a: "the most beautiful", lesson: "Lỗi thừa đuôi: Tính từ dài 'beautiful' chỉ dùng 'the most', không thêm '-est'.", error_word: "most beautifulest" },
+            { type: "error_correction", q: "This is the most large room in the house.", a: "the largest", lesson: "Large là tính từ ngắn, phải dùng 'the largest', không dùng 'the most large'.", error_word: "most large" },
+            { type: "multiple_choice", q: "My English is ___ than it was last year.", options: ["the best", "better", "gooder"], a: "better", lesson: "Có 'than' -> dùng so sánh hơn. 'Good' đổi thành 'better'." },
+
+            // Nhóm 4: Tính từ bất quy tắc (Mục 4 lý thuyết)
+            { type: "fill_blank", q: "The post office is (far) ___ than the park.", a: "farther", lesson: "Có 'than' -> dùng so sánh hơn. Far biến thành farther hoặc further." },
+            { type: "error_correction", q: "I have the most little money of all.", a: "the least", lesson: "Bất quy tắc: Little -> the least. Không dùng 'most little'.", error_word: "most little" },
+            { type: "multiple_choice", q: "This is ___ wonderful book I have ever read.", options: ["the most wonderful", "more wonderful", "wonderfulest"], a: "the most wonderful", lesson: "Cụm 'I have ever read' (từng đọc) báo hiệu so sánh nhất của tính từ dài." },
+
+            // Nhóm 5: Tổng hợp & Tư duy logic
+            { type: "reorder", q: ["the", "He", "is", "successful", "most", "in", "his", "man", "city", "."], a: "He is the most successful man in his city .", lesson: "Cấu trúc so sánh nhất tính từ dài: the + most + adj + N + in + địa điểm." },
+            { type: "fill_blank", q: "Health is (important) ___ than wealth.", a: "more important", lesson: "Có 'than' -> dùng so sánh hơn. Important là tính từ dài nên dùng 'more'." },
+            { type: "multiple_choice", q: "This is ___ day of the year.", options: ["the hottest", "hoter", "the most hot"], a: "the hottest", lesson: "So sánh nhất tính từ ngắn: the + hot (gấp đôi t) + est." },
+            { type: "error_correction", q: "Your bag is more expensive as mine.", a: "more expensive than", lesson: "Lưu ý lý thuyết: So sánh hơn luôn đi với 'than', không đi với 'as'.", error_word: "more expensive as" },
+            { type: "reorder", q: ["is", "the", "Which", "beautiful", "most", "flower", "here", "?"], a: "Which is the most beautiful flower here ?", lesson: "Câu hỏi tìm cái nhất: Which + be + the most + adj dài + N?" },
+            { type: "fill_blank", q: "This film is (interesting) ___ than the one we saw yesterday.", a: "more interesting", lesson: "So sánh 2 bộ phim dùng so sánh hơn: more + interesting + than." },
+            { type: "error_correction", q: "He is the baddest student in the class.", a: "the worst", lesson: "Bất quy tắc: Bad -> the worst. Không dùng 'baddest'.", error_word: "the baddest" },
+            // Thêm tiếp vào mảng hard của bạn
+            { type: "error_correction", q: "She is one of the most talented singer in Vietnam.", a: "most talented singers", lesson: "Sau 'One of the' phải là danh từ số nhiều (singers). Đây là lỗi cực kỳ phổ biến!", error_word: "most talented singer" },
+            { type: "reorder", q: ["the", "Who", "most", "is", "creative", "student", "class", "in", "?"], a: "Who is the most creative student in class ?", lesson: "Câu hỏi tìm người nhất: Who + is + the most + adj dài + N + in + nhóm?" },
+            { type: "error_correction", q: "This is the most cheapest shirt in the store.", a: "the cheapest", lesson: "Cheap là tính từ ngắn, dùng 'the cheapest' là đủ. Tuyệt đối không thêm 'most' đằng trước.", error_word: "most cheapest" },
+            { type: "fill_blank", q: "Is your new house (large) ___ than your old one?", a: "larger", lesson: "Có 'than' -> dùng so sánh hơn. Large có đuôi 'e' nên chỉ thêm 'r' thành larger." },
+            { type: "error_correction", q: "Of the two films, this one is the most interesting.", a: "more interesting", lesson: "Cẩn thận bẫy: Chỉ có 2 bộ phim (two films) thì phải dùng so sánh HƠN, không dùng nhất.", error_word: "most interesting" },
+
+            { type: "reorder", q: ["the", "is", "He", "successful", "most", "one", "of", "businessmen", "."], a: "He is one of the most successful businessmen .", lesson: "Cấu trúc: S + be + one of the + so sánh nhất + danh từ số nhiều." },
+            { type: "fill_blank", q: "This is (bad) ___ meal I have ever eaten.", a: "the worst", lesson: "Tệ nhất từng ăn -> so sánh nhất bất quy tắc của Bad là 'the worst'." },
+            { type: "error_correction", q: "My bedroom is more tidier than my brother's.", a: "tidier", lesson: "Lỗi thừa từ: 'Tidier' đã là so sánh hơn rồi, không dùng thêm 'more' nữa.", error_word: "more tidier" },
+            { type: "multiple_choice", q: "Which of these four flowers is ___?", options: ["the most beautiful", "more beautiful", "beautifuler"], a: "the most beautiful", lesson: "So sánh 4 bông hoa -> dùng so sánh nhất cho tính từ dài." },
+            { type: "fill_blank", q: "He is (intelligent) ___ than I thought.", a: "more intelligent", lesson: "So sánh anh ấy (bây giờ) với (suy nghĩ trước kia) -> dùng so sánh hơn: more + adj + than." },
+
+            { type: "error_correction", q: "Tokyo is the most big city in Japan.", a: "the biggest", lesson: "Big là tính từ ngắn, phải chia là 'the biggest' (gấp đôi g). Không dùng 'most big'.", error_word: "most big" },
+            { type: "reorder", q: ["mountain", "Mount", "is", "highest", "Everest", "the", "world", "in", "the", "."], a: "Mount Everest is the highest mountain in the world .", lesson: "Sắp xếp cấu trúc so sánh nhất với địa điểm: the + adj-est + N + in + nơi chốn." },
+            { type: "fill_blank", q: "This is (little) ___ expensive phone in the shop.", a: "the least", lesson: "So sánh 'kém nhất' (ít đắt nhất) -> dùng 'the least' + tính từ." },
+            { type: "error_correction", q: "The Nile is the most longest river in the world.", a: "the longest", lesson: "Long là tính từ ngắn, chỉ dùng 'the longest', không được kẹp thêm 'most' vào.", error_word: "most longest" },
+            { type: "multiple_choice", q: "Of all the players, Ronaldo is ___.", options: ["the most famous", "more famous", "the famousest"], a: "the most famous", lesson: "Nổi tiếng nhất trong tất cả (of all) -> dùng the most + tính từ dài." },
+
+            { type: "reorder", q: ["one", "is", "This", "the", "of", "interesting", "most", "books", "."], a: "This is one of the most interesting books .", lesson: "Cấu trúc 'Một trong những': One of the + most + adj dài + danh từ số nhiều." },
+            { type: "fill_blank", q: "Yesterday was (cold) ___ than today.", a: "colder", lesson: "Có 'than' -> dùng so sánh hơn của tính từ ngắn: cold + er." },
+            { type: "error_correction", q: "Her English is the best as mine.", a: "better than", lesson: "Khi so sánh hơn với người khác và có 'as' (sai), ta phải dùng 'better than'.", error_word: "the best as" },
+            { type: "multiple_choice", q: "This is ___ problem of all.", options: ["the most difficult", "more difficult", "difficulter"], a: "the most difficult", lesson: "Khó nhất trong tất cả -> dùng so sánh nhất cho tính từ dài." },
+            { type: "fill_blank", q: "My new car is (modern) ___ than my old one.", a: "more modern", lesson: "So sánh hơn cho tính từ dài (modern): more + adj + than." }
+          ]
+        }
+      },
+      modals: {
+        title: "Động từ khuyết thiếu", icon: "💬",
+        theory: `<strong>1. CẤU TRÚC CHUNG (GENERAL STRUCTURE):</strong><br>
+<strong>S + Modal Verb + V (nguyên thể không chia)</strong><br>
+• Không thêm "s/es" ở ngôi thứ 3 số ít. Không thêm "ing" hay "ed".<br>
+• Phủ định: <strong>S + Modal Verb + not + V</strong>. Nghi vấn: Đảo Modal Verb lên đầu câu.<br><br>
+
+<strong>2. PHÂN LOẠI & CÁCH DÙNG CHI TIẾT:</strong><br>
+• <strong>Khả năng (Ability):</strong><br>
+- <strong>Can:</strong> Khả năng ở hiện tại (I can swim).<br>
+- <strong>Could:</strong> Khả năng ở quá khứ (I could swim when I was 5).<br>
+- <strong>Be able to:</strong> Dùng thay thế Can/Could trong các thì khác (will be able to).<br><br>
+
+• <strong>Lời khuyên (Advice):</strong><br>
+- <strong>Should / Shouldn't:</strong> Nên / Không nên làm gì.<br>
+- <strong>Ought to:</strong> Đồng nghĩa với Should nhưng trang trọng hơn.<br>
+- <strong>Had better:</strong> Tốt hơn hết là nên (lời khuyên mạnh mẽ, nếu không làm sẽ có hậu quả).<br><br>
+
+• <strong>Sự bắt buộc & Cấm đoán (Obligation & Prohibition):</strong><br>
+- <strong>Must:</strong> Phải làm (do quy định hoặc người nói thấy cần thiết).<br>
+- <strong>Mustn't:</strong> KHÔNG ĐƯỢC PHÉP (cấm đoán tuyệt đối).<br>
+- <strong>Don't have to / Needn't:</strong> KHÔNG CẦN THIẾT (làm cũng được, không làm cũng không sao).<br><br>
+
+• <strong>Khả năng xảy ra (Possibility):</strong><br>
+- <strong>May / Might:</strong> Có lẽ, có thể xảy ra (Might có độ chắc chắn thấp hơn May).<br>
+- <strong>Can / Could:</strong> Có thể xảy ra trong một số trường hợp nhất định.<br><br>
+
+• <strong>Xin phép & Đề nghị (Permission & Requests):</strong><br>
+- <strong>Can / Could / May:</strong> Dùng để xin phép (May là lịch sự nhất).<br>
+- <strong>Will / Would:</strong> Dùng cho lời yêu cầu, nhờ vả.<br>
+- <strong>Shall:</strong> Dùng để đưa ra lời đề nghị giúp đỡ hoặc gợi ý (Shall we...?).`,
+        levels: {
+          easy: [
+            // 5 câu cũ của bạn (đã tinh chỉnh lesson cho dễ hiểu hơn)
+            { type: "multiple_choice", q: "You ___ eat vegetables every day. It's good for health.", options: ["should", "must", "might"], a: "should", lesson: "Dùng 'Should' khi muốn khuyên ai đó 'nên' làm gì vì nó tốt cho họ." },
+            { type: "multiple_choice", q: "Students ___ wear uniforms at school. It's a rule.", options: ["should", "might", "must"], a: "must", lesson: "Dùng 'Must' khi nói về quy định, nội quy bắt buộc phải làm." },
+            { type: "fill_blank", q: "She ___ (can/past) swim when she was 5.", a: "could", lesson: "Để nói về khả năng trong quá khứ (đã từng có thể làm gì), ta dùng 'Could'." },
+            { type: "multiple_choice", q: "Take an umbrella. It ___ rain this afternoon.", options: ["must", "might", "should"], a: "might", lesson: "Dùng 'Might' khi nói về một việc 'có thể' xảy ra nhưng không chắc chắn 100%." },
+            { type: "fill_blank", q: "You ___ not smoke in public places. It's forbidden.", a: "must", lesson: "'Must not' nghĩa là 'không được phép'. Dùng để cấm đoán." },
+
+            // --- 20 câu bổ sung mới ---
+            { type: "multiple_choice", q: "I ___ speak English very well. I've studied it for 5 years.", options: ["can", "should", "must"], a: "can", lesson: "Dùng 'Can' để nói về khả năng (có thể làm được việc gì đó)." },
+            { type: "fill_blank", q: "It's late. You ___ (nên) go home now.", a: "should", lesson: "Khi muốn đưa ra lời khuyên 'nên' làm gì, chúng ta dùng 'Should'." },
+            { type: "multiple_choice", q: "You ___ touch that wire. It's very dangerous!", options: ["mustn't", "should", "can"], a: "mustn't", lesson: "'Mustn't' (Must not) dùng khi muốn ngăn cản, cấm ai đó làm việc nguy hiểm." },
+            { type: "fill_blank", q: "When I was young, I ___ (không thể) play the piano.", a: "couldn't", lesson: "Để nói về việc 'không thể làm gì' trong quá khứ, ta dùng 'Couldn't' (Could not)." },
+            { type: "multiple_choice", q: "___ I use your pen, please?", options: ["Must", "Can", "Should"], a: "Can", lesson: "Dùng 'Can' ở đầu câu để xin phép làm một việc gì đó." },
+            { type: "fill_blank", q: "Drivers ___ (phải) stop when the traffic light is red.", a: "must", lesson: "Đây là luật giao thông bắt buộc, nên ta dùng 'Must' (phải làm)." },
+            { type: "multiple_choice", q: "He's not at home. He ___ be at the library, but I'm not sure.", options: ["must", "might", "should"], a: "might", lesson: "Vì 'không chắc chắn' nên ta dùng 'Might' (có lẽ/có thể)." },
+            { type: "fill_blank", q: "You ___ (không nên) eat too much candy. It's bad for your teeth.", a: "shouldn't", lesson: "Khuyên ai đó 'không nên' làm gì vì có hại, ta dùng 'Shouldn't'." },
+            { type: "multiple_choice", q: "I ___ help you with your homework if you want.", options: ["can", "must", "should"], a: "can", lesson: "Dùng 'Can' khi muốn đề nghị giúp đỡ hoặc nói mình có thể giúp." },
+            { type: "fill_blank", q: "We ___ (phải) finish our homework before going out.", a: "must", lesson: "Đây là nhiệm vụ bắt buộc phải hoàn thành, dùng 'Must'." },
+            { type: "multiple_choice", q: "The sky is cloudy. It ___ rain soon.", options: ["can", "might", "must"], a: "might", lesson: "Thấy mây nhưng chưa chắc mưa ngay, dùng 'Might' để nói về khả năng." },
+            { type: "fill_blank", q: "My grandfather ___ (đã từng có thể) run very fast when he was young.", a: "could", lesson: "Kể về một khả năng 'đã từng có' trong quá khứ, dùng 'Could'." },
+            { type: "multiple_choice", q: "You ___ wash your hands before meals.", options: ["should", "might", "can"], a: "should", lesson: "Đây là một lời khuyên tốt cho sức khỏe: Bạn 'nên' rửa tay." },
+            { type: "fill_blank", q: "You ___ (không được) park your car here. Look at the sign!", a: "mustn't", lesson: "Có biển báo cấm thì chúng ta dùng 'Mustn't' (không được phép)." },
+            { type: "multiple_choice", q: "I ___ find my keys. Have you seen them?", options: ["can't", "mustn't", "shouldn't"], a: "can't", lesson: "Nói về việc 'không thể' tìm thấy đồ ở hiện tại, dùng 'Can't'." },
+            { type: "fill_blank", q: "___ I open the window? It's hot in here.", a: "Can", lesson: "Dùng 'Can' để xin phép người khác cho mình làm gì đó." },
+            { type: "multiple_choice", q: "You ___ be quiet in the library.", options: ["must", "might", "can"], a: "must", lesson: "Trong thư viện có quy định phải giữ trật tự, nên dùng 'Must'." },
+            { type: "fill_blank", q: "She ___ (có lẽ) be late because of the traffic.", a: "might", lesson: "Kẹt xe có thể làm trễ hoặc không, dùng 'Might' cho việc không chắc chắn." },
+            { type: "multiple_choice", q: "You ___ watch too much TV. It's not good for your eyes.", options: ["shouldn't", "must", "can"], a: "shouldn't", lesson: "Lời khuyên 'không nên' xem TV quá nhiều, dùng 'Shouldn't'." },
+            { type: "fill_blank", q: "Birds ___ (có thể) fly high in the sky.", a: "can", lesson: "Nói về khả năng tự nhiên của loài chim: 'có thể' làm gì, dùng 'Can'." }
+          ],
+          medium: [
+            // 4 câu gốc của bạn (đã sửa lesson cho mượt hơn)
+            { type: "error_correction", q: "He can swims very well.", a: "swim", lesson: "Sau các từ như can, must, should... động từ phải để nguyên, không được thêm 's' dù chủ ngữ là He/She.", error_word: "swims" },
+            { type: "fill_blank", q: "You look tired. You ___ go to bed early tonight.", a: "should", lesson: "Thấy người khác mệt thì mình đưa ra lời khuyên 'nên' (should) làm gì đó." },
+            { type: "reorder", q: ["cross", "not", "the", "road", "must", "You", "red", "at", "light", "a", "."], a: "You must not cross the road at a red light .", lesson: "Sắp xếp câu cấm đoán: Chủ ngữ + must not + động từ nguyên thể." },
+            { type: "error_correction", q: "She might goes to the party tonight.", a: "go", lesson: "Might là từ khuyết thiếu, nên động từ 'go' phía sau phải giữ nguyên, không chia 'goes'.", error_word: "goes" },
+
+            // --- 20 câu bổ sung mới ---
+            // Nhóm lỗi ngữ pháp (V-nguyên thể, không dùng 'to')
+            { type: "error_correction", q: "We must to finish the project today.", a: "finish", lesson: "Sau 'must' chúng ta dùng luôn động từ, không được thêm chữ 'to' vào giữa nhé.", error_word: "to finish" },
+            { type: "error_correction", q: "You should taking a coat with you.", a: "take", lesson: "Sau 'should' phải là động từ nguyên mẫu, không được thêm đuôi '-ing'.", error_word: "taking" },
+            { type: "error_correction", q: "I could played chess when I was seven.", a: "play", lesson: "Dù kể về quá khứ (could), nhưng động từ đi sau nó vẫn phải để nguyên mẫu, không thêm '-ed'.", error_word: "played" },
+            { type: "fill_blank", q: "It's a secret. You ___ (không được) tell anyone.", a: "mustn't", lesson: "Để nhấn mạnh việc 'tuyệt đối không được làm', ta dùng 'mustn't' (viết tắt của must not)." },
+
+            // Nhóm phân biệt Mustn't vs Don't have to (Cực kỳ quan trọng)
+            { type: "multiple_choice", q: "Tomorrow is Sunday. I ___ get up early.", options: ["mustn't", "don't have to", "can't"], a: "don't have to", lesson: "Chủ nhật thì 'không cần thiết' phải dậy sớm (dậy cũng được mà ngủ tiếp cũng không sao), nên dùng 'don't have to'." },
+            { type: "multiple_choice", q: "The museum is free. You ___ pay for a ticket.", options: ["mustn't", "don't have to", "shouldn't"], a: "don't have to", lesson: "Miễn phí nghĩa là bạn 'không cần phải' trả tiền, dùng 'don't have to'." },
+            { type: "fill_blank", q: "You ___ touch that painting. The sign says 'Keep away'.", a: "mustn't", lesson: "Có biển báo cấm thì đó là 'không được phép', ta phải dùng 'mustn't'." },
+
+            // Nhóm câu hỏi và sắp xếp
+            { type: "reorder", q: ["I", "help", "you", "carry", "Can", "those", "bags", "?"], a: "Can I help you carry those bags ?", lesson: "Câu hỏi đề nghị giúp đỡ: Can + I + Động từ nguyên thể?" },
+            { type: "reorder", q: ["not", "You", "should", "believe", "everything", "you", "read", "."], a: "You should not believe everything you read .", lesson: "Câu khuyên bảo phủ định: Chủ ngữ + should not + Động từ nguyên thể." },
+            { type: "fill_blank", q: "___ I speak to the manager, please?", a: "May", lesson: "Dùng 'May' ở đầu câu khi muốn xin phép một cách lịch sự hơn 'Can'." },
+
+            // Nhóm ngữ cảnh suy luận
+            { type: "multiple_choice", q: "I'm not sure where he is. He ___ be in his office.", options: ["must", "might", "should"], a: "might", lesson: "Vì có cụm 'not sure' (không chắc), nên chỉ có thể chọn 'might' (có lẽ)." },
+            { type: "multiple_choice", q: "The light is red. You ___ stop.", options: ["can", "might", "must"], a: "must", lesson: "Đèn đỏ là luật, bắt buộc 'phải' dừng lại, dùng 'must'." },
+            { type: "fill_blank", q: "You have a bad cough. You ___ (nên) see a doctor.", a: "should", lesson: "Đưa ra lời khuyên tốt cho người bệnh: Bạn 'nên' đi khám." },
+            { type: "multiple_choice", q: "She is a genius. She ___ speak five languages.", options: ["can", "must", "should"], a: "can", lesson: "Nói về năng lực, khả năng làm được việc gì đó, dùng 'can'." },
+
+            // Nhóm lỗi tổng hợp
+            { type: "error_correction", q: "Do you can play the guitar?", a: "Can you play", lesson: "Với động từ khuyết thiếu, ta đảo nó lên đầu câu để hỏi, không mượn trợ động từ 'Do'.", error_word: "Do you can" },
+            { type: "error_correction", q: "He will can win the race.", a: "be able to", lesson: "Không bao giờ dùng 2 động từ khuyết thiếu (will can) đứng cạnh nhau. Phải dùng 'will be able to'.", error_word: "can" },
+            { type: "fill_blank", q: "You ___ (không nên) stay up too late. It's bad for you.", a: "shouldn't", lesson: "Lời khuyên phủ định: Nên dùng 'shouldn't' để bảo ai đó đừng làm gì." },
+            { type: "multiple_choice", q: "I ___ go to the party, but I'll decide later.", options: ["must", "may", "can"], a: "may", lesson: "Dùng 'may' để nói về một dự định có thể xảy ra nhưng chưa quyết định chắc chắn." },
+            { type: "reorder", q: ["must", "uniforms", "We", "at", "wear", "work", "."], a: "We must wear uniforms at work .", lesson: "Cấu trúc khẳng định: Chủ ngữ + must + V-nguyên thể + nơi chốn." },
+            { type: "fill_blank", q: "___ (Có thể) you lend me some money?", a: "Can", lesson: "Dùng 'Can' để đưa ra một lời yêu cầu nhờ vả người khác." }
+          ],
+          hard: [
+            // 3 câu gốc của bạn (đã sửa câu 1 về hiện tại để đồng bộ)
+            { type: "reorder", q: ["to", "She", "able", "is", "read", "now", "be", "5", "years", "old", "."], a: "She is able to read now at 5 years old .", lesson: "Khi nói về khả năng trong tình huống hiện tại, ta có thể dùng 'is/are able to' để nhấn mạnh năng lực." },
+            { type: "fill_blank", q: "You ___ not tell anyone about this. It's a secret.", a: "must", lesson: "Must not (mustn't) dùng để nhấn mạnh sự cấm đoán tuyệt đối, không được để lộ bí mật." },
+            { type: "error_correction", q: "I should to study harder for the test.", a: "study", lesson: "Lỗi phổ biến: Thừa 'to'. Các động từ khuyết thiếu (trừ ought to) luôn đi thẳng với V-nguyên thể.", error_word: "to study" },
+
+            // --- 20 câu bổ sung mới (Chỉ hiện tại/tương lai) ---
+            { type: "fill_blank", q: "You ___ better finish your report before the boss asks for it.", a: "had", lesson: "Cấu trúc 'Had better + V' (Tốt hơn hết là nên...) dùng cho lời khuyên mang tính thúc giục ở hiện tại." },
+            { type: "multiple_choice", q: "Students ___ to submit their assignments by Friday.", options: ["should", "must", "ought"], a: "ought", lesson: "Chỉ có 'Ought' mới đi với 'to'. 'Ought to' có nghĩa tương đương với 'should'." },
+            { type: "error_correction", q: "I will can solve this problem tomorrow.", a: "be able to", lesson: "Không được dùng 2 động từ khuyết thiếu cạnh nhau (will can). Phải dùng 'will be able to'.", error_word: "can" },
+            { type: "multiple_choice", q: "The light is on. He ___ be at home right now.", options: ["must", "should", "can"], a: "must", lesson: "Dùng 'Must' để đưa ra suy luận chắc chắn ở hiện tại dựa trên bằng chứng cụ thể." },
+            { type: "fill_blank", q: "You ___ (không cần thiết) buy a ticket. The event is free today.", a: "needn't", lesson: "'Needn't' hoặc 'don't have to' nghĩa là không cần thiết phải làm gì." },
+            { type: "error_correction", q: "You ought not tell lies to your parents.", a: "ought not to", lesson: "Lưu ý: Phủ định của 'Ought to' là 'Ought not to' (phải có chữ 'to' ở cuối).", error_word: "ought not" },
+            { type: "reorder", q: ["rather", "I", "stay", "would", "home", "at", "tonight", "."], a: "I would rather stay at home tonight .", lesson: "Cấu trúc 'Would rather + V' dùng để diễn tả ý muốn thích làm gì hơn ở hiện tại." },
+            { type: "multiple_choice", q: "___ we start the meeting now?", options: ["Shall", "Will", "Must"], a: "Shall", lesson: "Dùng 'Shall' với 'I/We' để đưa ra lời đề nghị hoặc gợi ý một cách trang trọng." },
+            { type: "fill_blank", q: "If you want to pass, you ___ (phải/cần) study much harder.", a: "must", lesson: "Dùng 'Must' để nhấn mạnh sự cần thiết bắt buộc từ phía người nói." },
+            { type: "error_correction", q: "May you lend me your dictionary, please?", a: "Can", lesson: "Dùng 'May' để xin phép cho mình, nhưng khi yêu cầu người khác làm gì, ta dùng 'Can' hoặc 'Could'.", error_word: "May" },
+            { type: "multiple_choice", q: "It's late. You ___ better not stay up any longer.", options: ["had", "should", "would"], a: "had", lesson: "Phủ định của 'Had better' là 'Had better not' + V-nguyên thể." },
+            { type: "fill_blank", q: "She has a very expensive car. She ___ (chắc hẳn là) earn a lot of money.", a: "must", lesson: "Suy luận chắc chắn ở hiện tại: Có bằng chứng (xe sang) -> Chắc hẳn là (must)." },
+            { type: "error_correction", q: "You don't have to touch that button. The machine will explode!", a: "mustn't", lesson: "Vì hành động này cực kỳ nguy hiểm (nổ máy), nên phải dùng 'mustn't' (cấm) chứ không phải 'không cần'.", error_word: "don't have to" },
+            { type: "reorder", q: ["be", "not", "They", "at", "might", "home", "now", "."], a: "They might not be at home now .", lesson: "Diễn tả một khả năng không chắc chắn ở hiện tại: S + might + not + V." },
+            { type: "multiple_choice", q: "___ I carry that heavy suitcase for you?", options: ["Shall", "Will", "Must"], a: "Shall", lesson: "Dùng 'Shall I...?' để đưa ra lời đề nghị giúp đỡ người khác một cách lịch sự." },
+            { type: "fill_blank", q: "You ___ (nên) try this cake. It's delicious!", a: "should", lesson: "Dùng 'Should' để đưa ra lời khuyên hoặc lời mời nhiệt tình." },
+            { type: "error_correction", q: "Does he can speak French fluently?", a: "Can he", lesson: "Khi đặt câu hỏi với 'Can', ta đảo 'Can' lên đầu, không dùng trợ động từ 'Does'.", error_word: "Does he can" },
+            { type: "multiple_choice", q: "We have plenty of time. We ___ hurry.", options: ["mustn't", "needn't", "shouldn't"], a: "needn't", lesson: "'Needn't' dùng khi muốn nói việc gì đó là không cần thiết vì đã có đủ thời gian." },
+            { type: "fill_blank", q: "You ___ (have better not) smoke here. It's a non-smoking area.", a: "had better not", lesson: "Dùng 'Had better not' cho lời khuyên mạnh mẽ hoặc cảnh báo mang tính ngăn cản." },
+            { type: "reorder", q: ["able", "be", "to", "I", "hope", "to", "tomorrow", "come", "."], a: "I hope to be able to come tomorrow .", lesson: "Kết hợp 'hope to' với 'be able to' để nói về khả năng trong tương lai." }
+          ]
+        }
+      },
+      imperatives: {
+        title: "Câu mệnh lệnh", icon: "📢",
+        theory: `<strong>Khẳng định:</strong> V (nguyên thể) + ... VD: Open the window. Sit down.<br><strong>Phủ định:</strong> Don't + V + ... VD: Don't run in the corridor.<br><strong>Lịch sự:</strong> Please + V ... / V ... , please.<br><strong>Lưu ý:</strong> Câu mệnh lệnh không có chủ ngữ (You được ẩn đi).`,
+        levels: {
+          easy: [
+            { type: "multiple_choice", q: "___ your homework before watching TV!", options: ["Do", "Does", "Did"], a: "Do", lesson: "Câu mệnh lệnh khẳng định: V-nguyên thể (không cần chủ ngữ). 'Do your homework!'" },
+            { type: "multiple_choice", q: "___ run in the classroom!", options: ["Not", "Don't", "Doesn't"], a: "Don't", lesson: "Câu mệnh lệnh phủ định: Don't + V-nguyên thể. 'Don't run!'" },
+            { type: "fill_blank", q: "___ quiet, please! The baby is sleeping.", a: "Be", lesson: "Câu mệnh lệnh với tính từ dùng 'Be': Be + adj. 'Be quiet = Im lặng.'" },
+            { type: "multiple_choice", q: "___ the door, please. It's cold outside.", options: ["Close", "Closes", "Closed"], a: "Close", lesson: "Câu mệnh lệnh lịch sự: V-nguyên thể + ..., please." },
+            { type: "fill_blank", q: "___ (not/touch) the exhibits in the museum.", a: "Don't touch", lesson: "Câu mệnh lệnh phủ định: Don't + V-nguyên thể: Don't touch." },
+          ],
+          medium: [
+            { type: "error_correction", q: "Please don't to talk in the library.", a: "talk", lesson: "Sau 'don't' trong câu mệnh lệnh dùng V-nguyên thể, KHÔNG có 'to': don't talk.", error_word: "to talk" },
+            { type: "reorder", q: ["the", "turn", "please", "on", "fan", ",", "."], a: "Turn on the fan , please .", lesson: "Câu mệnh lệnh lịch sự: V + ... , please." },
+            { type: "fill_blank", q: "___ late for school again! (warning)", a: "Don't be", lesson: "Mệnh lệnh phủ định với tính từ: Don't be + adj. 'Don't be late = Đừng đi trễ.'" },
+            { type: "error_correction", q: "Always does your best in every test.", a: "do", lesson: "Câu mệnh lệnh: V-nguyên thể (không chia). 'Always do your best'.", error_word: "does" },
+          ],
+          hard: [
+            { type: "reorder", q: ["away", "Keep", "from", "danger", "areas", "."], a: "Keep away from danger areas .", lesson: "Câu mệnh lệnh cụm động từ: Keep away from = Tránh xa." },
+            { type: "fill_blank", q: "___ (never/give up) on your dreams!", a: "Never give up", lesson: "Never + V-nguyên thể: mệnh lệnh phủ định mạnh. Never give up = Đừng bao giờ từ bỏ." },
+            { type: "error_correction", q: "Not eat junk food every day.", a: "Don't eat", lesson: "Câu mệnh lệnh phủ định phải dùng 'Don't + V'. Không dùng 'Not + V' mà không có Don't.", error_word: "Not eat" },
+          ]
+        }
+      },
+      conjunctions: {
+        title: "Liên từ", icon: "🔗",
+        theory: `<strong>And:</strong> Và | <strong>But:</strong> Nhưng (đối lập) | <strong>Or:</strong> Hoặc (lựa chọn)<br><strong>So:</strong> Vì vậy (kết quả) | <strong>Because:</strong> Bởi vì (nguyên nhân)<br><strong>Although/Though:</strong> Mặc dù (nhượng bộ). Lưu ý: Although...NOT dùng cùng But.`,
+        levels: {
+          easy: [
+            { type: "multiple_choice", q: "She is kind ___ beautiful.", options: ["and", "but", "so"], a: "and", lesson: "'And' nối hai ý bổ sung: kind AND beautiful." },
+            { type: "multiple_choice", q: "I wanted to go out, ___ it was raining.", options: ["and", "but", "because"], a: "but", lesson: "'But' diễn đạt sự tương phản: muốn ra ngoài NHƯNG trời mưa." },
+            { type: "fill_blank", q: "He didn't go to school ___ he was sick.", a: "because", lesson: "'Because' chỉ nguyên nhân: không đi học BỞI VÌ bị bệnh." },
+            { type: "multiple_choice", q: "It was hot, ___ we turned on the fan.", options: ["so", "but", "because"], a: "so", lesson: "'So' chỉ kết quả: nóng, VÌ VẬY bật quạt." },
+            { type: "fill_blank", q: "Do you want rice ___ noodles for lunch?", a: "or", lesson: "'Or' diễn đạt sự lựa chọn: cơm HOẶC mì." },
+          ],
+          medium: [
+            { type: "error_correction", q: "Although she was tired, but she kept working.", a: "she kept working", lesson: "Sau Although/Though không dùng 'but'. Chọn một: Although..., S+V HOẶC S+V, but...", error_word: "but" },
+            { type: "reorder", q: ["was", "I", "the", "because", "late", "missed", "I", "bus", "."], a: "I was late because I missed the bus .", lesson: "Because + nguyên nhân đặt sau mệnh đề kết quả." },
+            { type: "fill_blank", q: "\\___ it was expensive, she bought the dress.", a: "Although", lesson: "Although/Though diễn đạt nhượng bộ: Mặc dù đắt, cô ấy vẫn mua." },
+            { type: "error_correction", q: "I studied hard so I failed the test.", a: "but", lesson: "Học chăm NHƯNG vẫn trượt → đối lập, dùng 'but', không phải 'so'.", error_word: "so" },
+          ],
+          hard: [
+            { type: "reorder", q: ["so", "She", "that", "studied", "she", "hard", "the", "passed", "exam", "."], a: "She studied so hard that she passed the exam .", lesson: "So + adj/adv + that: diễn đạt mức độ dẫn đến kết quả." },
+            { type: "fill_blank", q: "___ I was full, I couldn't stop eating the cake.", a: "Although", lesson: "Although + mệnh đề nhượng bộ + , + mệnh đề chính." },
+            { type: "error_correction", q: "He is both intelligent or creative.", a: "and", lesson: "Cấu trúc: Both A AND B (cả A lẫn B). Không dùng 'both...or'.", error_word: "or" },
+          ]
+        }
+      },
+      possessives: {
+        title: "Đại từ & Tính từ sở hữu", icon: "👤",
+        theory: `<strong>Tính từ sở hữu:</strong> Đứng TRƯỚC danh từ: my, your, his, her, its, our, their.<br><strong>Đại từ sở hữu:</strong> Đứng một mình (thay cho danh từ): mine, yours, his, hers, ours, theirs.<br><strong>Sở hữu cách:</strong> N's + N. VD: Tom's bag = cái túi của Tom.`,
+        levels: {
+          easy: [
+            { type: "multiple_choice", q: "This is ___ book. (of me)", options: ["my", "mine", "I"], a: "my", lesson: "Đứng trước danh từ 'book' → Tính từ sở hữu: MY book." },
+            { type: "multiple_choice", q: "The book is ___. (of me)", options: ["my", "mine", "me"], a: "mine", lesson: "Đứng một mình (không có danh từ sau) → Đại từ sở hữu: MINE." },
+            { type: "fill_blank", q: "That is Tom's pen. It is ___.", a: "his", lesson: "Tom = he → đại từ sở hữu thay cho Tom's = HIS." },
+            { type: "multiple_choice", q: "___ name is Mary.", options: ["Her", "Hers", "She"], a: "Her", lesson: "Đứng trước danh từ 'name' → Tính từ sở hữu: HER name." },
+            { type: "fill_blank", q: "These are our books. They are ___.", a: "ours", lesson: "Our (tính từ sở hữu) → Đại từ sở hữu thay thế: OURS." },
+          ],
+          medium: [
+            { type: "error_correction", q: "Is this yours bag?", a: "your", lesson: "Đứng trước danh từ 'bag' → Tính từ sở hữu 'your', không phải đại từ sở hữu 'yours'.", error_word: "yours" },
+            { type: "reorder", q: ["is", "black", "Its", "tail", "cat", "."], a: "Its black tail is cat .", lesson: "Its (không có dấu ') = tính từ sở hữu của 'it'. It's = It is (viết tắt)." },
+            { type: "fill_blank", q: "The red bicycle is ___. (of them)", a: "theirs", lesson: "Their (tính từ sở hữu) → Đại từ sở hữu: THEIRS." },
+            { type: "error_correction", q: "This is her's pen.", a: "her", lesson: "Tính từ sở hữu đứng trước danh từ KHÔNG có dấu ': her pen. 'Her's' không tồn tại.", error_word: "her's" },
+          ],
+          hard: [
+            { type: "reorder", q: ["friend", "is", "Tom's", "best", "Lan", "."], a: "Lan is Tom's best friend .", lesson: "Sở hữu cách: Tên + 's + danh từ. Tom's best friend = người bạn thân nhất của Tom." },
+            { type: "fill_blank", q: "A: Whose pen is this? B: It's ___. (of you)", a: "yours", lesson: "Đại từ sở hữu thay cho 'your pen': YOURS." },
+            { type: "error_correction", q: "The childrens' toys are everywhere.", a: "children's", lesson: "Children là danh từ bất quy tắc số nhiều. Sở hữu cách: children's.", error_word: "childrens'" },
+          ]
+        }
+      },
+      articles: {
+        title: "Mạo từ", icon: "🔤",
+        theory: `<strong>A:</strong> Trước danh từ số ít, bắt đầu bằng phụ âm. VD: a book, a cat.<br><strong>An:</strong> Trước danh từ số ít, bắt đầu bằng nguyên âm (a,e,i,o,u). VD: an apple, an hour.<br><strong>The:</strong> Khi đã xác định, duy nhất. VD: the sun, the book I gave you.<br><strong>Không mạo từ:</strong> Danh từ trừu tượng, tên riêng, số nhiều chung. VD: I like music.`,
+        levels: {
+          easy: [
+            { type: "multiple_choice", q: "I have ___ cat and ___ dog.", options: ["a / a", "an / a", "the / the"], a: "a / a", lesson: "Cat và dog bắt đầu bằng phụ âm → dùng 'a': a cat, a dog." },
+            { type: "multiple_choice", q: "She is ___ honest person.", options: ["a", "an", "the"], a: "an", lesson: "'Honest' phát âm bắt đầu bằng nguyên âm /ɒ/ (h câm) → dùng 'an'." },
+            { type: "fill_blank", q: "___ sun rises in the east.", a: "The", lesson: "'Sun' là vật thể duy nhất → dùng 'The': the sun." },
+            { type: "multiple_choice", q: "I saw ___ elephant at the zoo.", options: ["a", "an", "the"], a: "an", lesson: "'Elephant' bắt đầu bằng nguyên âm 'e' → dùng 'an': an elephant." },
+            { type: "fill_blank", q: "She wants to be ___ engineer.", a: "an", lesson: "'Engineer' bắt đầu bằng nguyên âm 'e' → dùng 'an'." },
+          ],
+          medium: [
+            { type: "error_correction", q: "Can I borrow a pen on your desk?", a: "the", lesson: "'Pen on your desk' là chiếc bút đã xác định → dùng 'the'.", error_word: "a" },
+            { type: "fill_blank", q: "I love ___ music. (in general)", a: "(no article)", lesson: "Danh từ trừu tượng nói chung (music nói chung) → KHÔNG dùng mạo từ." },
+            { type: "reorder", q: ["an", "bought", "She", "umbrella", "."], a: "She bought an umbrella .", lesson: "Umbrella bắt đầu bằng nguyên âm 'u' → dùng 'an'." },
+            { type: "error_correction", q: "He is best student in the class.", a: "the best", lesson: "Superlative (so sánh nhất) luôn đi với 'the': the best student.", error_word: "best" },
+          ],
+          hard: [
+            { type: "reorder", q: ["the", "is", "Mekong", "River", "longest", "in", "the", "Viet", "Nam", "."], a: "The Mekong River is the longest in Viet Nam .", lesson: "Tên sông thường có 'the'. So sánh nhất đi với 'the'." },
+            { type: "fill_blank", q: "___ Everest is ___ highest mountain in the world.", a: "Mount / the", lesson: "Mount Everest: tên riêng không dùng mạo từ. Highest (superlative) → the highest." },
+            { type: "error_correction", q: "An useful advice she gave me.", a: "A", lesson: "'Useful' phát âm bắt đầu bằng /j/ (y-sound), là phụ âm → dùng 'A'.", error_word: "An" },
+          ]
+        }
+      },
+      phonetics: {
+        title: "Ngữ âm & Trọng âm", icon: "🔊",
+        theory: `<strong>/θ/ (th vô thanh):</strong> Đầu lưỡi chạm răng, thổi hơi. VD: think, three, theatre, tooth, month.<br><strong>/ð/ (th hữu thanh):</strong> Đầu lưỡi chạm răng, có rung. VD: the, this, that, there, brother, weather.<br><strong>Trọng âm 2 âm tiết:</strong> Danh từ/tính từ → âm 1. Động từ → âm 2. VD: 'HAPpy | pre'SENT (v).`,
+        levels: {
+          easy: [
+            { type: "multiple_choice", q: "Which word has the sound /θ/?", options: ["this", "that", "think"], a: "think", lesson: "/θ/ (th vô thanh): think, three, theatre, tooth, month. 'This', 'that' phát âm /ð/." },
+            { type: "multiple_choice", q: "Which word has the sound /ð/?", options: ["three", "tooth", "there"], a: "there", lesson: "/ð/ (th hữu thanh): the, this, that, there, brother, weather. 'Three', 'tooth' phát âm /θ/." },
+            { type: "multiple_choice", q: "Where is the stress in 'HAPPY'?", options: ["1st syllable", "2nd syllable", "3rd syllable"], a: "1st syllable", lesson: "Happy là tính từ 2 âm tiết → nhấn âm tiết 1: HAP-py." },
+            { type: "multiple_choice", q: "Which word has /θ/ sound?", options: ["weather", "brother", "theatre"], a: "theatre", lesson: "Theatre /θɪətər/ có âm /θ/. Weather /ð/ và brother /ð/ đều có âm /ð/." },
+            { type: "multiple_choice", q: "Stress in 'beGIN' (verb)?", options: ["1st syllable", "2nd syllable"], a: "2nd syllable", lesson: "Begin là động từ 2 âm tiết → nhấn âm tiết 2: be-GIN." },
+          ],
+          medium: [
+            { type: "multiple_choice", q: "'Present' as a NOUN is stressed on?", options: ["PRE-sent", "pre-SENT"], a: "PRE-sent", lesson: "Present (danh từ) → nhấn âm 1: PRE-sent. Present (động từ) → pre-SENT." },
+            { type: "multiple_choice", q: "Which pair both have /θ/ sound?", options: ["this / that", "think / three", "the / there"], a: "think / three", lesson: "Think và three đều có âm /θ/. This, that, the, there đều có âm /ð/." },
+            { type: "fill_blank", q: "The word 'RECORD' as a verb is stressed on syllable ___.", a: "2nd", lesson: "Record (verb) → re-CORD (nhấn âm 2). Record (noun) → RE-cord (nhấn âm 1)." },
+            { type: "multiple_choice", q: "Find the odd one out (different /th/ sound): thin, three, then, think", options: ["thin", "then", "think"], a: "then", lesson: "'Then' phát âm /ð/ (hữu thanh). thin, three, think đều phát âm /θ/ (vô thanh)." },
+          ],
+          hard: [
+            { type: "multiple_choice", q: "'photograph' - stress on which syllable?", options: ["PHO-to-graph", "pho-TO-graph", "pho-to-GRAPH"], a: "PHO-to-graph", lesson: "Photograph là danh từ 3 âm tiết → nhấn âm tiết 1: PHO-to-graph." },
+            { type: "multiple_choice", q: "Which word has a DIFFERENT vowel sound: seat, beat, heat, head?", options: ["seat", "beat", "head"], a: "head", lesson: "Seat /iː/, beat /iː/, heat /iː/ đều có âm dài /iː/. Head /e/ có âm ngắn khác." },
+            { type: "fill_blank", q: "The underlined sound in 'mo(th)er' is ___.", a: "/ð/", lesson: "'Mother' phát âm 'th' là /ð/ (hữu thanh). Giống: this, that, there, brother." },
+          ]
+        }
+      },
+      listening: {
+        title: "Kỹ năng Nghe", icon: "🎧",
+        theory: `<strong>1. Đọc câu hỏi trước:</strong> Xác định thông tin cần tìm.<br><strong>2. Nghe lần 1:</strong> Nắm ý chính, bối cảnh.<br><strong>3. Nghe lần 2:</strong> Tìm thông tin chi tiết.<br><strong>4. Chú ý từ khóa:</strong> Tên người, địa điểm, số, thời gian.<br><strong>Dạng bài:</strong> True/False, Multiple choice, Fill in blank, Matching.`,
+        levels: {
+          easy: [
+            { type: "multiple_choice", q: "Conversation: 'I really enjoy swimming and reading.' What are her hobbies?", options: ["cooking and reading", "swimming and reading", "swimming and writing"], a: "swimming and reading", lesson: "Chiến lược nghe: nghe các danh từ/động từ chính. 'Swimming and reading' là hai sở thích được đề cập." },
+            { type: "multiple_choice", q: "You hear: 'The museum opens at 9 am and closes at 5 pm.' When does it close?", options: ["5 pm", "9 pm", "9 am"], a: "5 pm", lesson: "Nghe chi tiết số: 'closes at 5 pm' → đóng cửa lúc 5 giờ chiều." },
+            { type: "multiple_choice", q: "Forecast: 'Sunny tomorrow but cloudy on Sunday.' Weather on Sunday?", options: ["sunny", "rainy", "cloudy"], a: "cloudy", lesson: "Nghe từ chỉ thời gian để phân biệt thời tiết từng ngày: tomorrow vs Sunday." },
+            { type: "fill_blank", q: "'Where are you from?' 'I'm from ___.' (You hear: Hue)", a: "Hue", lesson: "Nghe tên riêng tập trung vào chữ hoa. 'Where are you from?' → địa điểm." },
+          ],
+          medium: [
+            { type: "multiple_choice", q: "'You should exercise at least 3 times a week.' What is recommended?", options: ["exercise every day", "exercise 3 times a week", "exercise once a week"], a: "exercise 3 times a week", lesson: "Nghe cấu trúc 'should + V' để xác định lời khuyên." },
+            { type: "multiple_choice", q: "'Go straight, then turn left at the bank.' Direction?", options: ["turn right at bank", "go straight and turn left", "turn right then straight"], a: "go straight and turn left", lesson: "Nghe chỉ đường: straight = thẳng, turn left = rẽ trái, at = tại." },
+            { type: "fill_blank", q: "'I'd like to book a table for ___ people at 7 pm.' (You hear: four)", a: "four", lesson: "Nghe số lượng: 'For four people' = đặt bàn cho 4 người." },
+            { type: "multiple_choice", q: "'The meeting is at 3pm, NOT 2pm.' When is the meeting?", options: ["2 pm", "3 pm", "4 pm"], a: "3 pm", lesson: "Nghe thông tin đính chính: NOT 2pm → cuộc họp lúc 3 pm." },
+          ],
+          hard: [
+            { type: "multiple_choice", q: "'The school trip has been postponed to next Friday.' What happened?", options: ["trip cancelled", "trip moved to next Friday", "trip on this Friday"], a: "trip moved to next Friday", lesson: "'Postponed' = hoãn lại. 'Due to bad weather' = do thời tiết xấu." },
+            { type: "multiple_choice", q: "'I've worked here for 3 years. Before that, I was in Hanoi.' How long at current job?", options: ["1 year", "3 years", "in Hanoi"], a: "3 years", lesson: "'Have worked for 3 years' → Hiện tại hoàn thành chỉ khoảng thời gian: 3 năm." },
+            { type: "fill_blank", q: "'She said she ___ (will) be there at 8.' (Reported speech change)", a: "would", lesson: "Câu tường thuật (Reported Speech): will → would khi tường thuật lại." },
+          ]
+        }
+      },
+      reading: {
+        title: "Kỹ năng Đọc hiểu", icon: "📖",
+        theory: `<strong>1. Skimming:</strong> Đọc lướt nắm ý chính. | <strong>2. Scanning:</strong> Đọc quét tìm thông tin cụ thể.<br><strong>3. Đọc câu hỏi trước:</strong> Đọc có mục tiêu. | <strong>4. Vocabulary in context:</strong> Đoán nghĩa từ.<br><strong>5. True/False/Not Given:</strong> Not Given = bài không đề cập, không phải Sai.`,
+        levels: {
+          easy: [
+            { type: "multiple_choice", q: "Passage: 'Ha Long Bay has about 1,600 islands.' → It has approximately ___ islands.", options: ["1,600", "16,000", "160"], a: "1,600", lesson: "Scanning số liệu: đọc để tìm con số cụ thể. '1,600 islands'." },
+            { type: "multiple_choice", q: "'The Great Wall was built to protect China from invaders.' → WHY was it built?", options: ["for tourism", "to protect from invaders", "as a road"], a: "to protect from invaders", lesson: "Câu hỏi tìm nguyên nhân: 'to protect from invaders'." },
+            { type: "multiple_choice", q: "'Lan goes to school by bike every day.' → How does she go to school?", options: ["by bus", "by bike", "on foot"], a: "by bike", lesson: "Scanning chi tiết phương tiện: 'goes by bike' = đi bằng xe đạp." },
+            { type: "fill_blank", q: "'The festival takes place every year in February.' → When? → In ___.", a: "February", lesson: "Scanning thông tin thời gian: 'in February' = vào tháng Hai." },
+          ],
+          medium: [
+            { type: "multiple_choice", q: "'Despite being expensive, the restaurant is full.' → 'Despite' means:", options: ["because of", "in spite of", "so that"], a: "in spite of", lesson: "Despite = In spite of = Mặc dù." },
+            { type: "multiple_choice", q: "Passage only says 'Viet Nam exports rice.' Is 'Viet Nam is top rice exporter' TRUE/FALSE/NOT GIVEN?", options: ["True", "False", "Not Given"], a: "Not Given", lesson: "NOT GIVEN: bài chỉ nói 'xuất khẩu gạo', không nói 'hàng đầu thế giới'." },
+            { type: "fill_blank", q: "'The enormous whale was as big as a bus.' Enormous means ___.", a: "very large", lesson: "Đoán nghĩa từ theo ngữ cảnh: 'as big as a bus' → enormous = rất lớn." },
+            { type: "multiple_choice", q: "'He not only sings but also plays guitar.' → What can he do?", options: ["only sing", "only play guitar", "sing and play guitar"], a: "sing and play guitar", lesson: "'Not only A but also B' = không chỉ A mà còn B." },
+          ],
+          hard: [
+            { type: "multiple_choice", q: "'The author implies technology changed education.' What does 'implies' mean?", options: ["states directly", "suggests indirectly", "disagrees"], a: "suggests indirectly", lesson: "Implies = gợi ý/ám chỉ gián tiếp (suggests without stating directly)." },
+            { type: "multiple_choice", q: "'Pollution levels have risen sharply since 2010.' Best title?", options: ["History of pollution", "Rising pollution since 2010", "Types of pollution"], a: "Rising pollution since 2010", lesson: "Tiêu đề phải bao quát ý chính: ô nhiễm tăng từ 2010." },
+            { type: "fill_blank", q: "'Cities grew rapidly in the 20th century.' 'Rapidly' can be replaced by ___.", a: "quickly", lesson: "Rapidly = quickly (nhanh chóng). Các từ đồng nghĩa: fast, swiftly." },
+          ]
+        }
+      },
+      writing: {
+        title: "Kỹ năng Viết lại câu", icon: "✍️",
+        theory: `<strong>Probably will → Might:</strong> She will probably come. → She might come.<br><strong>Because ↔ So:</strong> It rained so we stayed. ↔ We stayed because it rained.<br><strong>Although → But:</strong> Although cold, we went out. ↔ It was cold, but we went out.<br><strong>Active → Passive:</strong> She cleans the room. → The room is cleaned by her.`,
+        levels: {
+          easy: [
+            { type: "multiple_choice", q: "'She will probably be late.' → She ___ be late.", options: ["might", "must", "should"], a: "might", lesson: "'Probably will' → 'Might': diễn đạt khả năng không chắc chắn." },
+            { type: "multiple_choice", q: "'It was raining, so I stayed home.' → I stayed home ___ it was raining.", options: ["because", "although", "but"], a: "because", lesson: "So (kết quả) ↔ Because (nguyên nhân): ...kết quả... because ...nguyên nhân..." },
+            { type: "fill_blank", q: "'No animal is bigger than the blue whale.' → The blue whale is ___ animal.", a: "the biggest", lesson: "No...bigger than X → X is the biggest. So sánh nhất." },
+            { type: "multiple_choice", q: "'He is too young to drive.' → He is ___ young that he can't drive.", options: ["so", "very", "such"], a: "so", lesson: "Too + adj → so + adj + that + can't." },
+            { type: "fill_blank", q: "'She cleans the room.' → The room ___ by her.", a: "is cleaned", lesson: "Bị động (Passive): S + is/are + V3/ed + by + agent." },
+          ],
+          medium: [
+            { type: "error_correction", q: "'Although it was cold, but we went out.'", a: "Although it was cold, we went out.", lesson: "Sau 'Although/Though' KHÔNG dùng 'but'. Chỉ cần: Although + mệnh đề, S + V.", error_word: "but" },
+            { type: "reorder", q: ["tallest", "Minh", "the", "in", "is", "class", "his", "."], a: "Minh is the tallest in his class .", lesson: "Viết lại câu so sánh nhất: S + is + the + adj-est + in + nhóm." },
+            { type: "fill_blank", q: "'I find this book interesting.' → I ___ reading this book.", a: "enjoy", lesson: "Find + N + adj → Enjoy + V-ing." },
+            { type: "multiple_choice", q: "'She started learning English 3 years ago.' → She ___ English for 3 years.", options: ["has learned", "learned", "is learning"], a: "has learned", lesson: "Started ago → Hiện tại hoàn thành: has/have + V3/ed + for + khoảng thời gian." },
+          ],
+          hard: [
+            { type: "reorder", q: ["study", "hard", "Unless", "you", "pass", "you", "the", "won't", "exam", "."], a: "Unless you study hard you won't pass the exam .", lesson: "Unless = If...not. Cấu trúc: Unless + S + V (HT đơn), S + will/won't + V." },
+            { type: "fill_blank", q: "'It took her 2 hours to finish the essay.' → She spent 2 hours ___ the essay.", a: "finishing", lesson: "It takes + time + to V → spend + time + V-ing." },
+            { type: "error_correction", q: "'This bridge was build in 1990.'", a: "built", lesson: "Bị động Quá khứ đơn: was/were + V3/ed. Build (V3) là 'built'.", error_word: "build" },
+          ]
+        }
+      }
+    };
+
+    /* ═══════════════════════════════════════════════
+       STATE
+    ═══════════════════════════════════════════════ */
+    let currentTopic = null, selectedDiff = null, selectedCount = 5;
+    let questions = [], currentQ = 0, score = 0, answers = [];
+    let selectedOpt = null, reorderPlaced = [], reorderWords = [];
+
+    const TYPE_LBL = { multiple_choice: 'Trắc nghiệm', fill_blank: 'Điền vào chỗ trống', reorder: 'Sắp xếp câu', error_correction: 'Sửa lỗi sai' };
+    const DIFF_LBL = { easy: '🟢 Dễ', medium: '🟡 Trung bình', hard: '🔴 Khó' };
+
+    /* ═══════════════════════════════════════════════
+       NAVIGATION
+    ═══════════════════════════════════════════════ */
+    function showPage(id) {
+      // 1. Tìm tất cả các trang có class 'page'
+      const allPages = document.querySelectorAll('.page');
+
+      // 2. Duyệt qua từng trang để ẩn triệt để
+      allPages.forEach(p => {
+        p.classList.remove('active');
+        p.style.display = 'none'; // Ép ẩn hoàn toàn, không cho hiện mờ mờ
+      });
+
+      // 3. Hiển thị đúng trang thầy muốn
+      const pg = document.getElementById('page-' + id);
+      if (pg) {
+        pg.style.display = 'block'; // Hiện lại thẻ trước
+        // Dùng setTimeout nhẹ để animation fadeIn chạy mượt mà
+        setTimeout(() => {
+          pg.classList.add('active');
+        }, 10);
+        pg.scrollTop = 0; // Đưa cuộn trang về đầu cho chuyên nghiệp
+      }
+    }
+
+    /* ═══════════════════════════════════════════════
+       TOPICS
+    ═══════════════════════════════════════════════ */
+    function renderTopics() {
+      const g = document.getElementById('topic-grid');
+      g.innerHTML = '';
+      Object.entries(DATABASE).forEach(([key, d]) => {
+        const total = Object.values(d.levels).reduce((s, l) => s + l.length, 0);
+        const el = document.createElement('div');
+        el.className = 'topic-card glass';
+        el.innerHTML = `<div class="tc-icon">${d.icon}</div><div class="tc-name">${d.title}</div><div class="tc-count">${total} câu hỏi</div><div class="tc-arrow">→</div>`;
+        el.onclick = () => selectTopic(key);
+        g.appendChild(el);
+      });
+    }
+
+    function selectTopic(key) {
+      currentTopic = key;
+      const d = DATABASE[key];
+      document.getElementById('detail-card').innerHTML = `
+    <div class="detail-icon-wrap">${d.icon}</div>
+    <div class="dtitle">${d.title}</div>
+    <div class="theory-label">📝 Lý thuyết</div>
+    <div class="theory-box">${d.theory}</div>
+    <div class="action-btns">
+      <button class="btn-action btn-action-out" onclick="showLearn()"><span class="ai">📘</span>Học kiến thức</button>
+      <button class="btn-action btn-action-pri" onclick="showSetup()"><span class="ai">✏️</span>Luyện tập</button>
+    </div>`;
+      showPage('topic-detail');
+    }
+
+    /* ═══════════════════════════════════════════════
+       LEARN
+    ═══════════════════════════════════════════════ */
+    function showLearn() {
+      const d = DATABASE[currentTopic];
+      let h = `<div class="learn-card glass">
+    <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.1rem;">
+      <span style="font-size:2rem;">${d.icon}</span>
+      <div><div class="theory-label">CHỦ ĐỀ</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;">${d.title}</div></div>
+    </div>
+    <div class="theory-label">📝 Lý thuyết trọng tâm</div>
+    <div class="theory-box">${d.theory}</div>`;
+      Object.entries(d.levels).forEach(([lvl, qs]) => {
+        h += `<div class="level-heading">${DIFF_LBL[lvl]}</div>`;
+        qs.slice(0, 2).forEach(q => {
+          const qt = Array.isArray(q.q) ? q.q.join(' ') : q.q;
+          h += `<div class="learn-eg">
+        <div class="learn-eg-type">${TYPE_LBL[q.type] || q.type}</div>
+        <div class="learn-eg-q">${qt}</div>
+        <div class="learn-eg-a">→ ${q.a}</div>
+        <div class="lesson-box" style="margin-top:.6rem;">
+          <span class="li">💡</span><div class="lb"><span class="ll">Giải thích: </span>${q.lesson}</div>
+        </div>
+      </div>`;
+        });
+      });
+      h += '</div>';
+      document.getElementById('learn-content').innerHTML = h;
+      showPage('learn');
+    }
+
+    /* ═══════════════════════════════════════════════
+       SETUP
+    ═══════════════════════════════════════════════ */
+    function showSetup() {
+      selectedDiff = null; selectedCount = 5;
+      ['easy', 'medium', 'hard'].forEach(d => document.getElementById('btn-' + d).classList.remove('sel'));
+      [5, 10, 15, 20].forEach(n => document.getElementById('btn-' + n).classList.remove('sel'));
+      showPage('setup');
+    }
+    function selectDiff(d) {
+      selectedDiff = d;
+      ['easy', 'medium', 'hard'].forEach(x => document.getElementById('btn-' + x).classList.toggle('sel', x === d));
+    }
+    function selectCount(n) {
+      selectedCount = n;
+      [5, 10, 15, 20].forEach(x => document.getElementById('btn-' + x).classList.toggle('sel', x === n));
+    }
+
+    /* ═══════════════════════════════════════════════
+       EXERCISE
+    ═══════════════════════════════════════════════ */
+    function startExercise() {
+      if (!selectedDiff) { alert('Vui lòng chọn độ khó!'); return; }
+      const pool = DATABASE[currentTopic].levels[selectedDiff];
+      if (!pool || !pool.length) { alert('Chủ đề này chưa có câu hỏi ở độ khó này!'); return; }
+      questions = shuffle([...pool]).slice(0, Math.min(selectedCount, pool.length));
+      currentQ = 0; score = 0; answers = [];
+      isExamMode = false;
+      showPage('exercise');
+      renderQuestion();
+    }
+
+    function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+    function renderQuestion() {
+      const q = questions[currentQ], total = questions.length;
+
+      // KIỂM TRA CHẾ ĐỘ THI ĐỂ HIỂN THỊ HEADER
+      if (isExamMode) {
+        // Nếu đang thi, lấy Icon từ chính câu hỏi đó (q._topic đã được gán lúc startExam)
+        const topicData = DATABASE[q._topic];
+        document.getElementById('ex-topic-lbl').textContent = `${topicData.icon} ${topicData.title}`;
+      } else {
+        // Nếu đang học bình thường
+        const d = DATABASE[currentTopic];
+        document.getElementById('ex-topic-lbl').textContent = `${d.icon} ${d.title}`;
+      }
+
+      document.getElementById('ex-prog-lbl').textContent = `Câu ${currentQ + 1} / ${total}`;
+      document.getElementById('prog-fill').style.width = ((currentQ / total) * 100) + '%';
+      document.getElementById('btn-submit').style.display = 'inline-flex';
+      document.getElementById('btn-next').style.display = 'none';
+      document.getElementById('feedback-box').innerHTML = '';
+
+      selectedOpt = null;
+      reorderPlaced = [];
+      reorderWords = [];
+
+      // Xác định nhãn độ khó (nếu chọn 'all' thì hiển thị theo từng câu)
+      const displayDiff = examSelectedDiff === 'all' ? (q.level || 'mixed') : examSelectedDiff;
+
+      let html = `<span class="q-type-tag">${TYPE_LBL[q.type]}</span>`;
+
+      // RENDER THEO TỪNG LOẠI CÂU HỎI
+      if (q.type === 'multiple_choice') {
+        html += `<div class="q-text">${q.q}</div><div class="mc-options">
+    ${q.options.map((opt, i) => `<button class="opt-btn" onclick="selOpt(this,'${opt.replace(/'/g, "\\'")}')">
+      <span class="opt-letter">${String.fromCharCode(65 + i)}</span>${opt}</button>`).join('')}</div>`;
+      }
+      else if (q.type === 'fill_blank') {
+        html += `<div class="q-text">${q.q}</div><input type="text" class="fill-input" id="fill-inp" placeholder="Nhập đáp án của bạn..." autocomplete="off"/>`;
+      }
+      else if (q.type === 'error_correction') {
+        const raw = Array.isArray(q.q) ? q.q.join(' ') : q.q;
+        // Highlight từ sai nếu có cấu trúc error_word
+        const hi = q.error_word ? raw.replace(new RegExp(`(${q.error_word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi'), '<span class="err-word">$1</span>') : raw;
+        html += `<div class="q-text" style="font-size:.88rem;color:var(--c-muted);margin-bottom:.4rem;">🔍 Tìm và sửa lỗi sai:</div>
+    <div class="ec-sentence">${hi}</div>
+    <input type="text" class="fill-input" id="err-inp" placeholder="Nhập dạng đúng của từ sai..." autocomplete="off"/>`;
+      }
+      else if (q.type === 'reorder') {
+        reorderWords = shuffle([...q.q]);
+        html += `<div class="q-text" style="font-size:.88rem;color:var(--c-muted);margin-bottom:.4rem;">📌 Sắp xếp thành câu đúng:</div>
+    <div class="reorder-hint">Click từng từ để xây dựng câu.</div>
+    <div class="drop-zone" id="dz"></div>
+    <div class="word-bank">${reorderWords.map((w, i) => `<span class="word-chip" id="wc-${i}" onclick="placeW('${w.replace(/'/g, "\\'")}',${i})">${w}</span>`).join('')}</div>`;
+      }
+
+      document.getElementById('q-container').innerHTML = html;
+    }
+
+    function selOpt(btn, val) {
+      document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('sel'));
+      btn.classList.add('sel'); selectedOpt = val;
+    }
+    function placeW(word, idx) {
+      const c = document.getElementById('wc-' + idx);
+      if (c && c.classList.contains('used')) return;
+      if (c) c.classList.add('used');
+      reorderPlaced.push({ word, idx }); renderDZ();
+    }
+    function renderDZ() {
+      const dz = document.getElementById('dz');
+      if (!dz) return;
+      dz.innerHTML = reorderPlaced.map((item, i) => `<span class="placed-chip" onclick="remW(${i})">${item.word} <span class="rem">×</span></span>`).join('');
+    }
+    function remW(i) {
+      const c = document.getElementById('wc-' + reorderPlaced[i].idx);
+      if (c) c.classList.remove('used');
+      reorderPlaced.splice(i, 1); renderDZ();
+    }
+
+    function getAns() {
+      const q = questions[currentQ];
+      if (q.type === 'multiple_choice') return selectedOpt || '';
+      if (q.type === 'fill_blank') return (document.getElementById('fill-inp')?.value || '').trim();
+      if (q.type === 'error_correction') return (document.getElementById('err-inp')?.value || '').trim();
+      if (q.type === 'reorder') return reorderPlaced.map(i => i.word).join(' ');
+      return '';
+    }
+    function chkAns(user, correct) {
+      // 1. Chuẩn hóa: Chữ thường, xóa khoảng trắng đầu cuối, biến nhiều dấu cách thành 1
+      let u = user.toLowerCase().trim().replace(/\s+/g, ' ');
+      let c = correct.toLowerCase().trim().replace(/\s+/g, ' ');
+
+      // 2. Xử lý dấu câu: Xóa tất cả khoảng trắng đứng TRƯỚC dấu . , ? !
+      // Việc này biến "it is sunny ?" thành "it is sunny?" để khớp với đáp án gốc
+      u = u.replace(/\s+(?=[.,?!])/g, "");
+      c = c.replace(/\s+(?=[.,?!])/g, "");
+
+      // 3. So sánh (có hỗ trợ nhiều đáp án cách nhau bằng dấu '/')
+      if (c.includes('/')) {
+        return c.split('/').some(a => u === a.trim().toLowerCase().replace(/\s+(?=[.,?!])/g, ""));
+      }
+
+      return u === c;
+    }
+
+    function submitAnswer() {
+      const q = questions[currentQ], ua = getAns();
+      if (!ua) { alert('Vui lòng nhập đáp án!'); return; }
+      const ok = chkAns(ua, q.a);
+      if (ok) score++;
+      answers.push({ q, userAns: ua, correct: ok });
+      document.getElementById('btn-submit').style.display = 'none';
+      document.getElementById('btn-next').style.display = 'inline-flex';
+      document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+      const fi = document.getElementById('fill-inp'); if (fi) fi.disabled = true;
+      const ei = document.getElementById('err-inp'); if (ei) ei.disabled = true;
+      document.querySelectorAll('.word-chip').forEach(c => c.style.pointerEvents = 'none');
+      document.querySelectorAll('.placed-chip').forEach(c => c.style.pointerEvents = 'none');
+      const fb = document.getElementById('feedback-box');
+      if (ok) {
+        fb.innerHTML = `<div class="feedback-wrap"><div class="fb-correct">
+      <span style="font-size:1.4rem;line-height:1;">✅</span>
+      <div><div class="fb-title" style="color:var(--c-success);">Chính xác! Làm tốt lắm!</div>
+      <div class="fb-ans">Đáp án đúng: <strong>${q.a}</strong></div></div></div></div>`;
+      } else {
+        fb.innerHTML = `<div class="feedback-wrap"><div class="fb-wrong">
+      <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem;">
+        <span style="font-size:1.4rem;">❌</span>
+        <div><div class="fb-title" style="color:var(--c-danger);">Chưa đúng rồi!</div>
+        <div class="fb-ans">Bạn trả lời: <strong style="color:var(--c-danger);">${ua}</strong></div>
+        <div class="fb-ans">Đáp án đúng: <strong style="color:var(--c-success);">${q.a}</strong></div></div>
+      </div>
+      <div class="lesson-box">
+        <span class="li">📚</span><div class="lb"><span class="ll">Bài học cho con: </span>${q.lesson}</div>
+      </div></div></div>`;
+      }
+    }
+
+    function nextQuestion() { currentQ++; if (currentQ >= questions.length) showResult(); else renderQuestion(); }
+
+    /* ═══════════════════════════════════════════════
+       RESULT
+    ═══════════════════════════════════════════════ */
+    function showResult() {
+      const total = questions.length, pct = Math.round((score / total) * 100);
+      const col = pct >= 80 ? '#16a34a' : pct >= 50 ? '#d97706' : '#dc2626';
+      const emoji = pct >= 80 ? '🎉' : pct >= 50 ? '👍' : '💪';
+      const msg = pct >= 80 ? 'Xuất sắc! Con học rất giỏi!' : pct >= 50 ? 'Khá tốt! Tiếp tục cố gắng nhé!' : 'Cần ôn tập thêm! Đừng nản lòng!';
+      const wrong = total - score, deg = pct * 3.6, circ = 2 * Math.PI * 48;
+      const diffLabel = examSelectedDiff === 'all' ? '🌈 Tất cả độ khó' : (DIFF_LBL[examSelectedDiff] || DIFF_LBL[selectedDiff] || '');
+      const resultSubLabel = isExamMode
+        ? `${[...examSelectedTopics].map(k => DATABASE[k].icon + ' ' + DATABASE[k].title).join(' · ')} · ${diffLabel}`
+        : `${DATABASE[currentTopic].icon} ${DATABASE[currentTopic].title} · ${DIFF_LBL[selectedDiff]}`;
+      const againBtn = isExamMode
+        ? `<button class="btn-again" onclick="showExamSelect()">🔄 Thi lại</button>`
+        : `<button class="btn-again" onclick="startExercise()">🔄 Luyện lại</button>`;
+      const otherBtn = isExamMode
+        ? `<button class="btn-other" onclick="showPage('landing')">🏠 Trang chủ</button>`
+        : `<button class="btn-other" onclick="showPage('topics')">📖 Chủ đề khác</button>`;
+      let det = '';
+      answers.forEach((ans, i) => {
+        const { q, userAns, correct } = ans;
+        const qt = Array.isArray(q.q) ? q.q.join(' ') : q.q;
+        const topicInfo = isExamMode && q._topic ? `<span style="font-size:.62rem;color:var(--c-accent);font-weight:600;background:rgba(99,82,180,.1);padding:.15rem .5rem;border-radius:50px;margin-left:.2rem;">${DATABASE[q._topic].icon} ${DATABASE[q._topic].title}</span>` : '';
+        det += `<div class="detail-item ${correct ? 'ci' : 'wi'}">
+      <div class="di-head">
+        <span class="di-badge ${correct ? 'c' : 'w'}">${correct ? 'Đúng' : 'Sai'}</span>
+        <span class="di-type">${TYPE_LBL[q.type]}</span>
+        ${topicInfo}
+        <span class="di-num">Câu ${i + 1}</span>
+      </div>
+      <div class="di-q">${qt}</div>
+      <div class="di-ans">Bạn trả lời: <strong style="color:${correct ? 'var(--c-success)' : 'var(--c-danger)'};">${userAns || '(Bỏ trống)'}</strong></div>
+      ${!correct ? `<div class="di-ans">Đáp án đúng: <strong style="color:var(--c-success);">${q.a}</strong></div>
+      <div class="lesson-box" style="margin-top:.6rem;"><span class="li">📚</span><div class="lb"><span class="ll">Bài học cho con: </span>${q.lesson}</div></div>` : ''}
+    </div>`;
+      });
+      document.getElementById('result-content').innerHTML = `
+    <div class="result-hero glass">
+      <div style="font-size:2.5rem;margin-bottom:.5rem;">${emoji}</div>
+      <div class="theory-label" style="margin-bottom:.3rem;">${isExamMode ? 'KẾT QUẢ BÀI KIỂM TRA' : 'KẾT QUẢ BÀI LUYỆN TẬP'}</div>
+      <div style="font-size:.82rem;color:var(--c-muted);margin-bottom:1.4rem;">${resultSubLabel}</div>
+      <div class="score-ring">
+        <svg width="120" height="120" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="48" fill="none" stroke="rgba(0,0,0,.07)" stroke-width="10"/>
+          <circle cx="60" cy="60" r="48" fill="none" stroke="${col}" stroke-width="10"
+            stroke-dasharray="${(deg / 360) * circ} ${circ}" stroke-linecap="round"/>
+        </svg>
+        <div class="score-ring-inner">
+          <div class="score-num" style="color:${col};">${score}/${total}</div>
+          <div class="score-pct">${pct}%</div>
+        </div>
+      </div>
+      <div class="result-msg">${msg}</div>
+      <div class="result-sub">${resultSubLabel}</div>
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-num" style="color:var(--c-success);">${score}</div><div class="stat-lbl">Câu đúng</div></div>
+        <div class="stat-box"><div class="stat-num" style="color:var(--c-danger);">${wrong}</div><div class="stat-lbl">Câu sai</div></div>
+        <div class="stat-box"><div class="stat-num" style="color:var(--c-accent);">${total}</div><div class="stat-lbl">Tổng câu</div></div>
+      </div>
+      <div class="result-btns">
+        ${againBtn}
+        ${otherBtn}
+      </div>
+    </div>
+    ${wrong > 0 ? `<div class="detail-section glass"><div class="det-title">📋 Chi tiết bài làm</div>${det}</div>` : `
+    <div class="detail-section glass" style="text-align:center;">
+      <div style="font-size:2rem;margin-bottom:.5rem;">🏆</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--c-success);">Hoàn hảo! Đúng tất cả!</div>
+      <div style="font-size:.85rem;color:var(--c-muted);margin-top:.4rem;">Không có câu nào cần xem lại.</div>
+    </div>`}
+    <div class="detail-section glass" style="padding:1.2rem 1.5rem;">
+      <div class="det-title" style="font-size:.95rem;margin-bottom:.7rem;">📊 Tổng hợp</div>
+      ${answers.map((ans, i) => `
+        <div style="display:flex;align-items:center;gap:.6rem;padding:.5rem 0;border-bottom:1px solid rgba(99,82,180,.08);">
+          <span style="font-size:.8rem;color:var(--c-muted);font-weight:700;min-width:24px;">C${i + 1}</span>
+          <span style="flex:1;font-size:.82rem;color:var(--c-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${Array.isArray(ans.q.q) ? ans.q.q.join(' ') : ans.q.q}</span>
+          <span>${ans.correct ? '✅' : '❌'}</span>
+        </div>`).join('')}
+    </div>`;
+      showPage('result');
+    }
+
+    /* ═══════════════════════════════════════════════
+       EXAM (THI TỔNG HỢP)
+    ═══════════════════════════════════════════════ */
+    let examSelectedTopics = new Set();
+    let examSelectedDiff = null;
+    let examSelectedCount = 10;
+    let isExamMode = false;
+
+    function showExamSelect() {
+      examSelectedTopics = new Set();
+      examSelectedDiff = null;
+      examSelectedCount = 10;
+
+      const grid = document.getElementById('exam-topic-grid');
+      grid.innerHTML = '';
+
+      // Duyệt qua từng key trong DATABASE (tenses, conditionals, superlatives...)
+      for (const key in DATABASE) {
+        const topic = DATABASE[key];
+        const btn = document.createElement('button');
+        btn.className = 'choice-btn';
+        btn.id = 'etopic-' + key;
+        btn.style.cssText = 'flex:none;width:100%;justify-content:flex-start;gap:.5rem;padding:.6rem .85rem;';
+
+        // Hiển thị Icon và Title từ Database của thầy
+        btn.innerHTML = `<span>${topic.icon}</span><span style="text-align:left;font-size:.85rem;">${topic.title}</span>`;
+
+        btn.onclick = () => examToggleTopic(key, btn);
+        grid.appendChild(btn);
+      }
+
+      // Reset trạng thái các nút độ khó và số lượng (nếu có UI này)
+      showPage('exam-select');
+    }
+
+    function examToggleTopic(key, btn) {
+      if (examSelectedTopics.has(key)) {
+        examSelectedTopics.delete(key);
+        btn.classList.remove('sel');
+      } else {
+        examSelectedTopics.add(key);
+        btn.classList.add('sel');
+      }
+    }
+
+    function examSelectDiff(d) {
+      examSelectedDiff = d;
+      ['easy', 'medium', 'hard', 'all'].forEach(x => document.getElementById('ebtn-' + x)?.classList.toggle('sel', x === d));
+    }
+
+    function examSelectCount(n) {
+      examSelectedCount = n;
+      [5, 10, 15, 20, 30].forEach(x => document.getElementById('ebtn-' + x)?.classList.toggle('sel', x === n));
+    }
+
+    function startExam() {
+      if (examSelectedTopics.size === 0) {
+        alert('Vui lòng chọn ít nhất 1 điểm ngữ pháp!');
+        return;
+      }
+      if (!examSelectedDiff) {
+        alert('Vui lòng chọn độ khó!');
+        return;
+      }
+
+      let pool = [];
+
+      // Duyệt qua các key mà học sinh đã chọn (ví dụ: 'tenses', 'conditionals')
+      examSelectedTopics.forEach(key => {
+        const topicData = DATABASE[key];
+        if (!topicData) return;
+
+        if (examSelectedDiff === 'all') {
+          // Lấy tất cả câu hỏi từ mọi level (easy, medium, hard)
+          Object.values(topicData.levels).forEach(lvlQs => {
+            lvlQs.forEach(q => pool.push({ ...q, _topic: key }));
+          });
+        } else {
+          // Chỉ lấy câu hỏi ở độ khó đã chọn
+          const lvlQs = topicData.levels[examSelectedDiff] || [];
+          lvlQs.forEach(q => pool.push({ ...q, _topic: key }));
+        }
+      });
+
+      if (!pool.length) {
+        alert('Không có câu hỏi nào ở độ khó này cho các chủ đề đã chọn!');
+        return;
+      }
+
+      // Trộn câu hỏi và cắt lấy số lượng yêu cầu
+      questions = shuffle([...pool]).slice(0, Math.min(examSelectedCount, pool.length));
+      currentQ = 0;
+      score = 0;
+      answers = [];
+      isExamMode = true;
+
+      // Cập nhật nhãn hiển thị bài thi
+      const topicIcons = [...examSelectedTopics].map(k => DATABASE[k].icon).join(' ');
+      document.getElementById('ex-topic-lbl').textContent = `${topicIcons} Bài Kiểm Tra Tổng Hợp`;
+
+      showPage('exercise');
+      renderQuestion();
+    }
+
+    /* ── INIT ── */
+    renderTopics();
+  </script>
+</body>
+
+</html>
